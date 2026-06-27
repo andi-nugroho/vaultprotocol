@@ -20,7 +20,7 @@ class DashboardController extends Controller
             $tenants = \App\Models\User::where('role', 'TENANT')->get();
             
             // Laporan Keuangan sederhana
-            $totalIncome = Rental::where('status', 'ACTIVE')->join('rooms', 'rentals.room_id', '=', 'rooms.id')->sum('rooms.price_per_month');
+            $totalIncome = Rental::where('rentals.status', 'ACTIVE')->join('rooms', 'rentals.room_id', '=', 'rooms.id')->sum('rooms.price_per_month');
             $totalExpense = Expense::whereMonth('expense_date', date('m'))->sum('amount');
             $netIncome = $totalIncome - $totalExpense;
             

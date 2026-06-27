@@ -42,20 +42,93 @@
         /* Custom Text Reveal Animation override for AOS */
         [data-aos="text-reveal"] {
             clip-path: inset(100% 0 0 0);
-            transform: translateY(20px);
+            transform: translateY(30px);
             opacity: 0;
-            transition-property: clip-path, transform, opacity;
+            filter: blur(12px);
+            transition-property: clip-path, transform, opacity, filter;
         }
         [data-aos="text-reveal"].aos-animate {
-            clip-path: inset(0 0 0 0);
+            clip-path: inset(-20% 0 -20% 0);
             transform: translateY(0);
             opacity: 1;
+            filter: blur(0px);
+        }
+
+        /* Override standard fade-up and fade-in to include blur */
+        [data-aos="fade-up"] {
+            transform: translateY(30px);
+            opacity: 0;
+            filter: blur(10px);
+            transition-property: transform, opacity, filter;
+        }
+        [data-aos="fade-up"].aos-animate {
+            transform: translateY(0);
+            opacity: 1;
+            filter: blur(0px);
+        }
+
+        [data-aos="fade-in"] {
+            opacity: 0;
+            filter: blur(10px);
+            transition-property: opacity, filter;
+        }
+        [data-aos="fade-in"].aos-animate {
+            opacity: 1;
+            filter: blur(0px);
+        }
+
+        [data-aos="fade-left"] {
+            transform: translateX(30px);
+            opacity: 0;
+            filter: blur(10px);
+            transition-property: transform, opacity, filter;
+        }
+        [data-aos="fade-left"].aos-animate {
+            transform: translateX(0);
+            opacity: 1;
+            filter: blur(0px);
+        }
+
+        [data-aos="fade-right"] {
+            transform: translateX(-30px);
+            opacity: 0;
+            filter: blur(10px);
+            transition-property: transform, opacity, filter;
+        }
+        [data-aos="fade-right"].aos-animate {
+            transform: translateX(0);
+            opacity: 1;
+            filter: blur(0px);
+        }
+
+        [data-aos="zoom-y-out"] {
+            transform: scaleY(1.1);
+            opacity: 0;
+            filter: blur(10px);
+            transition-property: transform, opacity, filter;
+        }
+        [data-aos="zoom-y-out"].aos-animate {
+            transform: scaleY(1);
+            opacity: 1;
+            filter: blur(0px);
+        }
+
+        [data-aos="flip-up"] {
+            transform: perspective(2500px) rotateX(-20deg);
+            opacity: 0;
+            filter: blur(10px);
+            transition-property: transform, opacity, filter;
+        }
+        [data-aos="flip-up"].aos-animate {
+            transform: perspective(2500px) rotateX(0);
+            opacity: 1;
+            filter: blur(0px);
         }
     </style>
     <!-- Include Alpine.js for interactions -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
-<body class="font-sans antialiased bg-white dark:bg-neutral-950 text-foreground selection:bg-primary/30 selection:text-primary transition-colors duration-500 overflow-x-hidden">
+<body class="font-sans antialiased bg-white dark:bg-neutral-950 text-foreground selection:bg-primary/30 selection:text-primary transition-colors duration-500 overflow-x-clip">
 
     <!-- Premium Navigation -->
     <header x-data="{ isScrolled: false, isMobileMenuOpen: false }" 
