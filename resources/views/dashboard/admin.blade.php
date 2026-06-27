@@ -85,6 +85,63 @@
                 @endif
             </div>
 
+            <!-- Forms Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Add New Room Form -->
+                <div class="bg-card p-6 rounded-[--radius] border border-border shadow-sm">
+                    <h3 class="text-lg font-display text-foreground font-semibold mb-4">Add New Room</h3>
+                    <form action="{{ route('rooms.store') }}" method="POST" class="space-y-4">
+                        @csrf
+                        <div>
+                            <label class="block text-sm font-medium text-muted-foreground mb-1">Room Number</label>
+                            <input type="text" name="room_number" required class="w-full text-sm border-border rounded-md bg-input text-foreground focus:ring-primary focus:border-primary">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-muted-foreground mb-1">Type</label>
+                                <select name="type" class="w-full text-sm border-border rounded-md bg-input text-foreground focus:ring-primary focus:border-primary">
+                                    <option value="STANDARD">Standard</option>
+                                    <option value="DELUXE">Deluxe</option>
+                                    <option value="SUITE">Suite</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-muted-foreground mb-1">Price (Rp/Month)</label>
+                                <input type="number" name="price_per_month" required class="w-full text-sm border-border rounded-md bg-input text-foreground focus:ring-primary focus:border-primary">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-muted-foreground mb-1">Facilities (Comma separated)</label>
+                            <input type="text" name="facilities" placeholder="AC, Wifi, Kamar Mandi Dalam" class="w-full text-sm border-border rounded-md bg-input text-foreground focus:ring-primary focus:border-primary">
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-primary-foreground py-2 rounded-md font-semibold text-sm hover:opacity-90 transition-opacity">Save Room</button>
+                    </form>
+                </div>
+
+                <!-- Add Operational Expense Form -->
+                <div class="bg-card p-6 rounded-[--radius] border border-border shadow-sm">
+                    <h3 class="text-lg font-display text-foreground font-semibold mb-4">Record Expense</h3>
+                    <form action="{{ route('expenses.store') }}" method="POST" class="space-y-4">
+                        @csrf
+                        <div>
+                            <label class="block text-sm font-medium text-muted-foreground mb-1">Expense Title</label>
+                            <input type="text" name="title" required placeholder="e.g., Bayar Listrik, Gaji Penjaga" class="w-full text-sm border-border rounded-md bg-input text-foreground focus:ring-primary focus:border-primary">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-muted-foreground mb-1">Amount (Rp)</label>
+                                <input type="number" name="amount" required class="w-full text-sm border-border rounded-md bg-input text-foreground focus:ring-primary focus:border-primary">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-muted-foreground mb-1">Date</label>
+                                <input type="date" name="expense_date" required value="{{ date('Y-m-d') }}" class="w-full text-sm border-border rounded-md bg-input text-foreground focus:ring-primary focus:border-primary">
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-destructive text-destructive-foreground py-2 rounded-md font-semibold text-sm hover:opacity-90 transition-opacity">Record Expense</button>
+                    </form>
+                </div>
+            </div>
+
         </div>
     </div>
 </x-app-layout>
