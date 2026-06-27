@@ -143,5 +143,71 @@
             </div>
 
         </div>
+
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 mt-6">
+            <!-- User/Tenant Management Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Tenant List -->
+                <div class="lg:col-span-2 bg-card p-6 rounded-[--radius] border border-border shadow-sm">
+                    <h3 class="text-lg font-display text-foreground font-semibold mb-4">Manage Tenants</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-muted-foreground">
+                            <thead class="text-xs text-foreground uppercase bg-muted/50">
+                                <tr>
+                                    <th class="px-4 py-3">Name</th>
+                                    <th class="px-4 py-3">Email</th>
+                                    <th class="px-4 py-3 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($tenants as $tenant)
+                                <tr class="border-b border-border hover:bg-muted/30 transition-colors">
+                                    <td class="px-4 py-3 font-semibold text-foreground">{{ $tenant->name }}</td>
+                                    <td class="px-4 py-3">{{ $tenant->email }}</td>
+                                    <td class="px-4 py-3 text-right">
+                                        <form action="{{ route('users.destroy', $tenant->id) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this tenant?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="text-destructive hover:underline text-xs font-semibold">Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                @endforeach
+                                @if($tenants->isEmpty())
+                                <tr>
+                                    <td colspan="3" class="px-4 py-4 text-center text-muted-foreground">No tenants found.</td>
+                                </tr>
+                                @endif
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Add Tenant Form -->
+                <div class="bg-card p-6 rounded-[--radius] border border-border shadow-sm">
+                    <h3 class="text-lg font-display text-foreground font-semibold mb-4">Add New Tenant</h3>
+                    <form action="{{ route('users.store') }}" method="POST" class="space-y-4">
+                        @csrf
+                        <div>
+                            <label class="block text-sm font-medium text-muted-foreground mb-1">Full Name</label>
+                            <input type="text" name="name" required placeholder="John Doe" class="w-full text-sm border-border rounded-md bg-input text-foreground focus:ring-primary focus:border-primary">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-muted-foreground mb-1">Email Address</label>
+                            <input type="email" name="email" required placeholder="tenant@example.com" class="w-full text-sm border-border rounded-md bg-input text-foreground focus:ring-primary focus:border-primary">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-muted-foreground mb-1">Phone Number</label>
+                            <input type="text" name="phone" required placeholder="08123456789" class="w-full text-sm border-border rounded-md bg-input text-foreground focus:ring-primary focus:border-primary">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-muted-foreground mb-1">Password</label>
+                            <input type="password" name="password" required placeholder="••••••••" class="w-full text-sm border-border rounded-md bg-input text-foreground focus:ring-primary focus:border-primary">
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-primary-foreground py-2 rounded-md font-semibold text-sm hover:opacity-90 transition-opacity">Create Tenant</button>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
 </x-app-layout>

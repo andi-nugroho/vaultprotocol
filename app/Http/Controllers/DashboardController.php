@@ -17,13 +17,14 @@ class DashboardController extends Controller
         if ($user->role === 'ADMIN') {
             $rooms = Room::with('rentals')->get();
             $pendingBookings = Booking::with('user', 'room')->where('status', 'PENDING')->get();
+            $tenants = \App\Models\User::where('role', 'TENANT')->get();
             
             // Laporan Keuangan sederhana
             $totalIncome = Rental::where('status', 'ACTIVE')->join('rooms', 'rentals.room_id', '=', 'rooms.id')->sum('rooms.price_per_month');
             $totalExpense = Expense::whereMonth('expense_date', date('m'))->sum('amount');
             $netIncome = $totalIncome - $totalExpense;
             
-            return view('dashboard.admin', compact('rooms', 'pendingBookings', 'totalIncome', 'totalExpense', 'netIncome'));
+            return view('dashboard.admin', compact('rooms', 'pendingBookings', 'totalIncome', 'totalExpense', 'netIncome', 'tenants'));
         } else {
             $rooms = Room::where('status', 'AVAILABLE')->get();
             $myBookings = Booking::with('room')->where('user_id', $user->id)->get();
