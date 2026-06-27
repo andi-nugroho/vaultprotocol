@@ -65,4 +65,10 @@ class BookingController extends Controller
         $booking->room->update(['status' => 'AVAILABLE']);
         return redirect()->back()->with('success', 'Booking rejected.');
     }
+
+    public function index()
+    {
+        $bookings = Booking::with(['user', 'room.branch'])->orderBy('created_at', 'desc')->get();
+        return view('admin.bookings.index', compact('bookings'));
+    }
 }

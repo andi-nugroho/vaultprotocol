@@ -9,6 +9,12 @@ use Illuminate\Validation\Rules;
 
 class UserController extends Controller
 {
+    public function index()
+    {
+        $users = User::where('role', 'TENANT')->orderBy('created_at', 'desc')->get();
+        return view('admin.users.index', compact('users'));
+    }
+
     public function store(Request $request)
     {
         $request->validate([

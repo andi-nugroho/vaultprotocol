@@ -7,6 +7,12 @@ use App\Models\Room;
 
 class RoomController extends Controller
 {
+    public function index()
+    {
+        $rooms = \App\Models\Room::with('branch')->orderBy('branch_id')->orderBy('floor')->orderBy('room_number')->get();
+        return view('admin.rooms.index', compact('rooms'));
+    }
+
     public function store(Request $request)
     {
         $request->validate([

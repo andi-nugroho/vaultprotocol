@@ -30,7 +30,7 @@ class DashboardController extends Controller
             $myBookings = Booking::with('room')->where('user_id', $user->id)->get();
             $myRentals = Rental::with('room')->where('user_id', $user->id)->get();
             
-            return view('dashboard.tenant', compact('rooms', 'myBookings', 'myRentals'));
+            return view('dashboard.user', compact('rooms', 'myBookings', 'myRentals'));
         }
     }
 }

@@ -10,7 +10,10 @@ return new class extends Migration
     {
         Schema::create('expenses', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('branch_id')->constrained()->onDelete('cascade');
             $table->string('title');
+            $table->enum('category', ['ELECTRICITY', 'WATER', 'MAINTENANCE', 'SALARY', 'OTHER'])->default('OTHER');
+            $table->text('description')->nullable();
             $table->decimal('amount', 15, 2);
             $table->date('expense_date');
             $table->timestamps();

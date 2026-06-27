@@ -7,6 +7,12 @@ use App\Models\Expense;
 
 class ExpenseController extends Controller
 {
+    public function index()
+    {
+        $expenses = \App\Models\Expense::with('branch')->orderBy('expense_date', 'desc')->get();
+        return view('admin.expenses.index', compact('expenses'));
+    }
+
     public function store(Request $request)
     {
         $request->validate([

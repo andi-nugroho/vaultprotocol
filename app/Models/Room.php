@@ -10,12 +10,19 @@ class Room extends Model
     use HasFactory;
 
     protected $fillable = [
+        'branch_id',
         'room_number',
+        'floor',
         'type',
         'price_per_month',
         'status',
         'facilities'
     ];
+
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class);
+    }
 
     protected $casts = [
         'price_per_month' => 'decimal:2',

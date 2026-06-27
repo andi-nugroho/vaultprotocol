@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>RentKos - Premium Kos Management</title>
+    <title>NINEVENTORY - Premium Asset & Property Management</title>
     <!-- Favicon from Vault -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     
@@ -138,27 +138,33 @@
         <div class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between">
             <div class="flex items-center gap-12">
                 <a href="/" class="flex items-center gap-2 group">
-                    <img src="/favicon.svg" alt="RentKos" class="w-6 h-6 grayscale group-hover:grayscale-0 transition-all" />
+                    <img src="/favicon.svg" alt="Nineventory" class="h-6 w-auto transition-all" />
                     <span class="font-display font-black text-xl tracking-tighter">
-                        RENT<span class="text-primary">KOS</span>
+                        NINE<span class="text-primary">VENTORY</span>
                     </span>
                 </a>
                 <nav class="hidden md:flex items-center gap-8">
-                    <a href="#features" class="text-[10px] font-black uppercase tracking-[0.2em] text-foreground/50 hover:text-primary transition-all relative group">
-                        Features <span class="absolute -bottom-1 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    <a href="#about" class="text-[10px] font-black uppercase tracking-[0.2em] text-foreground/50 hover:text-primary transition-all relative group">
+                        About <span class="absolute -bottom-1 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full"></span>
                     </a>
-                    <a href="#intelligence" class="text-[10px] font-black uppercase tracking-[0.2em] text-foreground/50 hover:text-primary transition-all relative group">
-                        Intelligence <span class="absolute -bottom-1 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    <a href="#services" class="text-[10px] font-black uppercase tracking-[0.2em] text-foreground/50 hover:text-primary transition-all relative group">
+                        Services <span class="absolute -bottom-1 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#partnerships" class="text-[10px] font-black uppercase tracking-[0.2em] text-foreground/50 hover:text-primary transition-all relative group">
+                        Partnerships <span class="absolute -bottom-1 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#faq" class="text-[10px] font-black uppercase tracking-[0.2em] text-foreground/50 hover:text-primary transition-all relative group">
+                        FAQ <span class="absolute -bottom-1 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full"></span>
                     </a>
                     <a href="#contact" class="text-[10px] font-black uppercase tracking-[0.2em] text-foreground/50 hover:text-primary transition-all relative group">
-                        Terminal <span class="absolute -bottom-1 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full"></span>
+                        Contact <span class="absolute -bottom-1 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full"></span>
                     </a>
                 </nav>
             </div>
             <div class="flex items-center gap-6">
                 <a href="{{ route('login') }}" class="hidden md:block text-xs font-black uppercase tracking-widest hover:text-primary transition-colors">Sign in</a>
                 <a href="{{ route('register') }}" class="hidden md:flex bg-primary text-white px-8 h-12 rounded-full items-center justify-center text-[10px] font-black uppercase tracking-widest shadow-lg shadow-primary/20 hover:scale-105 transition-all">
-                    Access Dashboard
+                    Access System
                 </a>
                 <button @click="isMobileMenuOpen = !isMobileMenuOpen" class="md:hidden p-2 text-foreground">
                     <svg x-show="!isMobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
@@ -170,9 +176,11 @@
         <!-- Mobile Menu Overlay -->
         <div x-show="isMobileMenuOpen" style="display: none;" class="absolute top-full left-0 w-full bg-white dark:bg-neutral-950 border-t border-foreground/5 p-8 md:hidden shadow-2xl">
             <div class="flex flex-col gap-6">
-                <a href="#features" class="text-2xl font-display font-black tracking-tighter">Features</a>
-                <a href="#intelligence" class="text-2xl font-display font-black tracking-tighter">Intelligence</a>
-                <a href="#contact" class="text-2xl font-display font-black tracking-tighter">Terminal</a>
+                <a @click="isMobileMenuOpen = false" href="#about" class="text-2xl font-display font-black tracking-tighter">About</a>
+                <a @click="isMobileMenuOpen = false" href="#services" class="text-2xl font-display font-black tracking-tighter">Services</a>
+                <a @click="isMobileMenuOpen = false" href="#partnerships" class="text-2xl font-display font-black tracking-tighter">Partnerships</a>
+                <a @click="isMobileMenuOpen = false" href="#faq" class="text-2xl font-display font-black tracking-tighter">FAQ</a>
+                <a @click="isMobileMenuOpen = false" href="#contact" class="text-2xl font-display font-black tracking-tighter">Contact</a>
                 <div class="pt-6 border-t border-foreground/5 flex gap-4">
                     <a href="{{ route('login') }}" class="flex-1 h-12 border border-foreground/10 rounded-xl flex items-center justify-center text-[10px] font-black uppercase tracking-widest">Sign in</a>
                     <a href="{{ route('register') }}" class="flex-1 h-12 bg-primary text-white rounded-xl flex items-center justify-center text-[10px] font-black uppercase tracking-widest">Join</a>
@@ -182,7 +190,7 @@
     </header>
 
     <!-- Premium Hero Section -->
-    <section class="relative min-h-[90vh] flex flex-col justify-center overflow-hidden bg-white dark:bg-neutral-950">
+    <section class="relative min-h-[90vh] pb-24 flex flex-col justify-center overflow-hidden bg-white dark:bg-neutral-950">
         
         <!-- Subtle grid lines -->
         <div class="absolute inset-0 overflow-hidden pointer-events-none opacity-[0.03] dark:opacity-[0.05]">
@@ -194,49 +202,80 @@
             @endfor
         </div>
         
-        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 py-32 lg:py-40 mt-16">
-            <!-- Eyebrow -->
-            <div class="mb-8" data-aos="fade-up" data-aos-duration="1000" data-aos-once="false">
-                <span class="inline-flex items-center gap-3 text-xs font-black uppercase tracking-[0.3em] text-primary">
-                    <span class="w-8 h-px bg-primary/30"></span>
-                    Infrastructure for modern kost
-                </span>
-            </div>
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12 pt-32 pb-20 lg:pt-36 lg:pb-24 mt-8 flex flex-col lg:flex-row items-center gap-12 lg:gap-24">
             
-            <!-- Main headline -->
-            <div class="mb-12 max-w-4xl" data-aos="text-reveal" data-aos-duration="1200" data-aos-delay="100" data-aos-once="false">
-                <h1 class="text-[clamp(2.5rem,8vw,8rem)] font-display font-black leading-[0.9] tracking-tighter">
-                    <span class="block opacity-90">The platform</span>
-                    <span class="block">
-                        to 
-                        <span class="relative inline-block text-primary" x-data="{ words: ['manage', 'monitor', 'profit', 'scale'], index: 0 }" x-init="setInterval(() => index = (index + 1) % words.length, 2500)">
-                            <span x-text="words[index]" class="inline-block transition-all duration-500">manage</span>
-                            <span class="absolute -bottom-2 left-0 right-0 h-2 bg-primary/10 rounded-full"></span>
-                        </span>
+            <!-- Left Content -->
+            <div class="flex-1 w-full">
+                <!-- Eyebrow -->
+                <div class="mb-8" data-aos="fade-up" data-aos-duration="1000" data-aos-once="false">
+                    <span class="inline-flex items-center gap-3 text-xs font-black uppercase tracking-[0.3em] text-primary">
+                        <span class="w-8 h-px bg-primary/30"></span>
+                        Infrastructure for modern property
                     </span>
-                </h1>
-            </div>
-            
-            <!-- Description & CTAs -->
-            <div class="grid lg:grid-cols-2 gap-12 lg:gap-24 items-end" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200" data-aos-once="false">
-                <p class="text-lg lg:text-xl text-muted-foreground leading-relaxed max-w-xl font-medium">
-                    Optimize your boarding house lifecycle with a unified management protocol. 
-                    Real-time tenant tracking, smart financial insights, and seamless operational flow.
-                </p>
-                <div class="flex flex-col sm:flex-row items-start gap-4">
-                    <a href="{{ route('register') }}" class="bg-primary hover:bg-primary/90 text-white px-10 h-14 rounded-full flex items-center gap-2 font-black uppercase tracking-widest shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all hover:scale-105 active:scale-95 group">
-                        Get Started
-                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
-                    <a href="{{ route('login') }}" class="px-10 h-14 rounded-full border border-foreground/10 hover:bg-foreground/5 flex items-center font-black uppercase tracking-widest transition-all">
-                        View System
-                    </a>
+                </div>
+                
+                <!-- Main headline -->
+                <div class="mb-12 max-w-4xl" data-aos="text-reveal" data-aos-duration="1200" data-aos-delay="100" data-aos-once="false">
+                    <h1 class="text-[clamp(2.5rem,8vw,8rem)] font-display font-black leading-[0.9] tracking-tighter">
+                        <span class="block opacity-90">The platform</span>
+                        <span class="block">
+                            to 
+                            <span class="relative inline-block text-primary" x-data="{ words: ['manage', 'monitor', 'profit', 'scale'], index: 0 }" x-init="setInterval(() => index = (index + 1) % words.length, 2500)">
+                                <span x-text="words[index]" class="inline-block transition-all duration-500">manage</span>
+                                <span class="absolute -bottom-2 left-0 right-0 h-2 bg-primary/10 rounded-full"></span>
+                            </span>
+                        </span>
+                    </h1>
+                </div>
+                
+                <!-- Description & CTAs -->
+                <div class="flex flex-col gap-10" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200" data-aos-once="false">
+                    <p class="text-lg lg:text-xl text-muted-foreground leading-relaxed max-w-xl font-medium">
+                        Optimize your property lifecycle with a unified management protocol. 
+                        Real-time tenant tracking, smart financial insights, and seamless operational flow.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-start gap-4">
+                        <a href="{{ route('register') }}" class="bg-primary hover:bg-primary/90 text-white px-10 h-14 rounded-full flex items-center gap-2 font-black uppercase tracking-widest shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all hover:scale-105 active:scale-95 group">
+                            Get Started
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                        <a href="{{ route('login') }}" class="px-10 h-14 rounded-full border border-foreground/10 hover:bg-foreground/5 flex items-center font-black uppercase tracking-widest transition-all">
+                            View System
+                        </a>
+                    </div>
                 </div>
             </div>
+
+            <!-- Right Content / Terminal (Hidden on Mobile) -->
+            <div class="hidden lg:flex flex-1 w-full justify-end items-center relative" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="300" data-aos-once="false">
+               <div class="absolute inset-0 bg-primary/5 blur-[100px] rounded-full pointer-events-none"></div>
+               <!-- Decorative terminal -->
+               <div class="relative w-full max-w-lg bg-neutral-950 rounded-2xl p-6 md:p-8 font-mono overflow-hidden border border-white/10 shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500">
+                  <div class="flex gap-2 mb-6 border-b border-white/10 pb-4 items-center">
+                     <div class="w-3.5 h-3.5 rounded-full bg-red-500"></div>
+                     <div class="w-3.5 h-3.5 rounded-full bg-yellow-500"></div>
+                     <div class="w-3.5 h-3.5 rounded-full bg-green-500"></div>
+                     <div class="ml-4 text-white/50 font-mono text-xs tracking-widest">nineventory.my.id</div>
+                  </div>
+                  <div class="space-y-3 text-sm md:text-base leading-relaxed tracking-tight">
+                     <p class="text-green-400">~/nineventory.my.id $ <span class="text-white/80">init --deploy</span></p>
+                     <p class="text-white/50">> Establishing secure protocol...</p>
+                     <p class="text-white/50">> Connecting to intelligence core...</p>
+                     <p class="text-primary">> SYSTEM ONLINE. Operations synced.</p>
+                     <p class="text-white/50">> Running financial analytics stream...</p>
+                     <p class="text-orange-400">> 98% occupancy rate confirmed.</p>
+                     <div class="flex items-center gap-2 mt-6">
+                        <p class="text-green-400">~/nineventory.my.id $</p>
+                        <p class="w-2.5 h-5 bg-white/50 animate-pulse"></p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+
         </div>
         
         <!-- Stats marquee -->
-        <div class="absolute bottom-12 left-0 right-0 border-y border-foreground/5 py-4 bg-foreground/[0.02] backdrop-blur-sm overflow-hidden" data-aos="fade-in" data-aos-duration="1500" data-aos-delay="400" data-aos-once="false">
+        <div class="absolute bottom-0 left-0 right-0 border-t border-foreground/5 py-5 bg-foreground/[0.02] backdrop-blur-sm overflow-hidden z-20" data-aos="fade-in" data-aos-duration="1500" data-aos-delay="400" data-aos-once="false">
             <div class="marquee">
                 <div class="flex gap-16 items-center flex-shrink-0 px-8">
                     @php
@@ -275,18 +314,23 @@
     </section>
 
     <!-- Premium Features Section -->
-    <section id="features" class="py-32 relative bg-white dark:bg-neutral-950 overflow-hidden">
+    <section id="about" class="py-32 relative bg-white dark:bg-neutral-950 overflow-hidden">
       <div class="max-w-7xl mx-auto px-6 lg:px-12">
         <!-- Header grid -->
         <div class="grid lg:grid-cols-2 gap-16 mb-24 items-end">
-          <div data-aos="text-reveal" data-aos-duration="1000" data-aos-once="false">
-            <span class="text-[10px] font-black uppercase tracking-[0.4em] text-primary mb-6 block">Capabilities</span>
-            <h2 class="text-5xl lg:text-7xl font-display font-black leading-[0.95] tracking-tighter">
-              The <span class="text-primary underline decoration-primary/20 underline-offset-[12px]">Intelligence</span><br/>Infrastructure
+          <div>
+            <div class="mb-8" data-aos="fade-up" data-aos-duration="1000" data-aos-once="false">
+                <span class="inline-flex items-center gap-3 text-xs font-black uppercase tracking-[0.3em] text-primary">
+                    <span class="w-8 h-px bg-primary/30"></span>
+                    About Us
+                </span>
+            </div>
+            <h2 class="text-5xl lg:text-7xl font-display font-black leading-[0.95] tracking-tighter mb-4" data-aos="text-reveal" data-aos-duration="1000" data-aos-once="false">
+              The <span class="text-primary underline decoration-primary/20 underline-offset-[12px]">Complete</span><br/>Boarding System
             </h2>
           </div>
           <p class="text-lg text-muted-foreground font-medium leading-relaxed max-w-lg" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100" data-aos-once="false">
-            A modular approach to kost management. Build workflows that adapt to your operational tempo, from real-time tenant tracking to automated financial reporting.
+            We simplify boarding house and room rental operations. A unified approach that adapts to your management style, handling bookings, tenant relations, and billing with ease.
           </p>
         </div>
 
@@ -342,13 +386,21 @@
         </div>
 
         <!-- Intelligence Highlight Section -->
-        <div id="intelligence" data-aos="zoom-y-out" data-aos-duration="1200" data-aos-once="false" class="mt-32 relative rounded-[3rem] overflow-hidden border border-foreground/5 shadow-2xl">
+        <div id="services" data-aos="zoom-y-out" data-aos-duration="1200" data-aos-once="false" class="mt-32 relative rounded-[3rem] overflow-hidden border border-foreground/5 shadow-2xl">
            <div class="absolute inset-0 bg-neutral-100 dark:bg-black noise-overlay pointer-events-none"></div>
            <div class="relative z-10 grid lg:grid-cols-2">
               <div class="p-12 lg:p-20 flex flex-col justify-center">
-                 <h3 class="text-4xl lg:text-5xl font-display font-black tracking-tighter mb-8" data-aos="text-reveal" data-aos-duration="1000" data-aos-once="false">Predictive Analytics <span class="text-primary">&</span> AI Insights</h3>
+                 <div class="mb-8" data-aos="fade-up" data-aos-duration="1000" data-aos-once="false">
+                    <span class="inline-flex items-center gap-3 text-xs font-black uppercase tracking-[0.3em] text-primary">
+                        <span class="w-8 h-px bg-primary/30"></span>
+                        Our Services
+                    </span>
+                 </div>
+                 <h2 class="text-5xl lg:text-7xl font-display font-black leading-[0.95] tracking-tighter mb-8" data-aos="text-reveal" data-aos-duration="1000" data-aos-once="false">
+                    End-to-End <span class="text-primary underline decoration-primary/20 underline-offset-[12px]">Property</span><br/>Management
+                 </h2>
                  <p class="text-muted-foreground font-medium leading-relaxed mb-10" data-aos="fade-up" data-aos-delay="200" data-aos-once="false">
-                   Stop reacting to vacancies. Start anticipating needs with our embedded AI engine. It analyzes historical patterns to suggest optimal room pricing.
+                   From online bookings to automated invoicing, our service layer takes care of the operational heavy lifting so you can focus on scaling your room inventory.
                  </p>
                  <div class="flex gap-4" data-aos="fade-up" data-aos-delay="300" data-aos-once="false">
                     <div class="w-1/2 p-6 rounded-2xl bg-white dark:bg-neutral-950 border-sketch">
@@ -382,6 +434,116 @@
       </div>
     </section>
 
+    <!-- Premium Global Reach Section -->
+    <section id="partnerships" class="py-32 relative bg-white dark:bg-neutral-950 overflow-hidden">
+       <div class="max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-24 items-center relative z-10">
+          <div class="relative" data-aos="fade-right" data-aos-duration="1000" data-aos-once="false">
+             <div class="aspect-square relative rounded-full border border-foreground/5 p-8 group flex items-center justify-center overflow-visible">
+                <div class="absolute inset-0 bg-primary/10 blur-[80px] rounded-full scale-75 opacity-50 group-hover:opacity-100 group-hover:scale-100 transition-all duration-700 pointer-events-none"></div>
+                <div class="relative w-full h-full rounded-full border border-foreground/10 overflow-hidden flex items-center justify-center bg-white dark:bg-neutral-950 z-10">
+                   <img src="/assets/images/world.png" alt="World Map" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:scale-110 transition-transform duration-[2s]" />
+                   <div class="relative z-20 text-center space-y-2">
+                      <p class="text-6xl font-display font-black">127</p>
+                      <p class="text-[10px] font-black uppercase tracking-[0.3em]">Property Partners</p>
+                   </div>
+                </div>
+             </div>
+          </div>
+          <div data-aos="fade-left" data-aos-duration="1000" data-aos-once="false">
+             <div class="mb-8">
+                <span class="inline-flex items-center gap-3 text-xs font-black uppercase tracking-[0.3em] text-primary">
+                    <span class="w-8 h-px bg-primary/30"></span>
+                    Partnerships
+                </span>
+             </div>
+             <h2 class="text-5xl lg:text-7xl font-display font-black leading-[0.95] tracking-tighter mb-10" data-aos="text-reveal" data-aos-duration="1000" data-aos-once="false">
+                Trusted by <br/><span class="text-primary underline decoration-primary/20 underline-offset-[12px]">Owners</span>
+             </h2>
+             <p class="text-lg text-muted-foreground font-medium leading-relaxed mb-12 max-w-lg" data-aos="fade-up" data-aos-delay="100" data-aos-once="false">
+                We empower boarding house owners across the nation. Join our growing network of property managers who have scaled their operations using our unified platform.
+             </p>
+             <div class="grid grid-cols-2 gap-8" data-aos="fade-up" data-aos-delay="200" data-aos-once="false">
+                <div class="space-y-2">
+                   <h4 class="text-[10px] font-black uppercase tracking-widest text-foreground">Secure Vault</h4>
+                   <p class="text-xs text-muted-foreground font-medium leading-relaxed">Data is encrypted at rest and in transit using advanced protocols.</p>
+                </div>
+                <div class="space-y-2">
+                   <h4 class="text-[10px] font-black uppercase tracking-widest text-foreground">Open Relay</h4>
+                   <p class="text-xs text-muted-foreground font-medium leading-relaxed">Connect external services via our robust API infrastructure.</p>
+                </div>
+             </div>
+          </div>
+       </div>
+    </section>
+
+    <!-- Premium FAQ Section -->
+    <section id="faq" class="py-32 relative bg-neutral-50 dark:bg-neutral-900/20 overflow-hidden">
+        <div class="max-w-4xl mx-auto px-6 lg:px-12 relative z-10">
+            <div class="text-center mb-16">
+                <div class="mb-6 flex justify-center" data-aos="fade-up" data-aos-duration="1000" data-aos-once="false">
+                    <span class="inline-flex items-center gap-3 text-xs font-black uppercase tracking-[0.3em] text-primary">
+                        <span class="w-8 h-px bg-primary/30"></span>
+                        FAQ
+                        <span class="w-8 h-px bg-primary/30"></span>
+                    </span>
+                </div>
+                <h2 class="text-5xl lg:text-7xl font-display font-black leading-[0.95] tracking-tighter" data-aos="text-reveal" data-aos-duration="1000" data-aos-once="false">
+                    Common <span class="text-primary underline decoration-primary/20 underline-offset-[12px]">Questions</span>
+                </h2>
+            </div>
+            
+            <div class="space-y-4" x-data="{ activeAccordion: null }">
+                <!-- FAQ 1 -->
+                <div class="bg-white dark:bg-neutral-950 border border-foreground/5 rounded-2xl overflow-hidden transition-all duration-300" data-aos="fade-up" data-aos-duration="800" data-aos-delay="0" data-aos-once="false">
+                    <button @click="activeAccordion = activeAccordion === 1 ? null : 1" class="w-full px-8 py-6 text-left flex justify-between items-center focus:outline-none group">
+                        <span class="font-display font-bold text-xl tracking-tight group-hover:text-primary transition-colors">How do I register a new tenant?</span>
+                        <div class="relative w-5 h-5 text-primary flex-shrink-0 ml-4">
+                            <svg class="absolute inset-0 transform transition-all duration-300" :class="activeAccordion === 1 ? 'rotate-90 opacity-0 scale-50' : 'rotate-0 opacity-100 scale-100'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            <svg class="absolute inset-0 transform transition-all duration-300" :class="activeAccordion === 1 ? 'rotate-0 opacity-100 scale-100' : '-rotate-90 opacity-0 scale-50'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg>
+                        </div>
+                    </button>
+                    <div x-show="activeAccordion === 1" style="display: none;">
+                        <div class="px-8 pb-6 text-muted-foreground font-medium leading-relaxed">
+                            Simply log into the dashboard, navigate to the Tenant Registry, and click on "Add New Tenant". You can upload their ID documents and set up billing cycles instantly.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="bg-white dark:bg-neutral-950 border border-foreground/5 rounded-2xl overflow-hidden transition-all duration-300" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100" data-aos-once="false">
+                    <button @click="activeAccordion = activeAccordion === 2 ? null : 2" class="w-full px-8 py-6 text-left flex justify-between items-center focus:outline-none group">
+                        <span class="font-display font-bold text-xl tracking-tight group-hover:text-primary transition-colors">Does the system track overdue payments?</span>
+                        <div class="relative w-5 h-5 text-primary flex-shrink-0 ml-4">
+                            <svg class="absolute inset-0 transform transition-all duration-300" :class="activeAccordion === 2 ? 'rotate-90 opacity-0 scale-50' : 'rotate-0 opacity-100 scale-100'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            <svg class="absolute inset-0 transform transition-all duration-300" :class="activeAccordion === 2 ? 'rotate-0 opacity-100 scale-100' : '-rotate-90 opacity-0 scale-50'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg>
+                        </div>
+                    </button>
+                    <div x-show="activeAccordion === 2" style="display: none;">
+                        <div class="px-8 pb-6 text-muted-foreground font-medium leading-relaxed">
+                            Yes, our AI-driven financial analytics module automatically flags late payments and can send automated WhatsApp/Email reminders to tenants 3 days prior to due dates.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-white dark:bg-neutral-950 border border-foreground/5 rounded-2xl overflow-hidden transition-all duration-300" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200" data-aos-once="false">
+                    <button @click="activeAccordion = activeAccordion === 3 ? null : 3" class="w-full px-8 py-6 text-left flex justify-between items-center focus:outline-none group">
+                        <span class="font-display font-bold text-xl tracking-tight group-hover:text-primary transition-colors">Can tenants access their own portal?</span>
+                        <div class="relative w-5 h-5 text-primary flex-shrink-0 ml-4">
+                            <svg class="absolute inset-0 transform transition-all duration-300" :class="activeAccordion === 3 ? 'rotate-90 opacity-0 scale-50' : 'rotate-0 opacity-100 scale-100'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            <svg class="absolute inset-0 transform transition-all duration-300" :class="activeAccordion === 3 ? 'rotate-0 opacity-100 scale-100' : '-rotate-90 opacity-0 scale-50'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg>
+                        </div>
+                    </button>
+                    <div x-show="activeAccordion === 3" style="display: none;">
+                        <div class="px-8 pb-6 text-muted-foreground font-medium leading-relaxed">
+                            Absolutely. Tenants have access to their own specialized dashboard where they can review lease agreements, view payment history, and report maintenance issues.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Premium Contact Section -->
     <section id="contact" class="py-32 relative bg-white dark:bg-neutral-950 overflow-hidden">
       <!-- Background patterns -->
@@ -394,12 +556,17 @@
       <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         <div class="grid lg:grid-cols-2 gap-24">
           <div data-aos="fade-right" data-aos-duration="1000" data-aos-once="false">
-            <span class="text-[10px] font-black uppercase tracking-[0.4em] text-primary mb-6 block">Communication</span>
-            <h2 class="text-5xl lg:text-7xl font-display font-black underline decoration-primary/20 underline-offset-[12px] tracking-tighter mb-12" data-aos="text-reveal" data-aos-duration="1200" data-aos-once="false">
-              Connect to the <br/>Terminal
+            <div class="mb-8">
+                <span class="inline-flex items-center gap-3 text-xs font-black uppercase tracking-[0.3em] text-primary">
+                    <span class="w-8 h-px bg-primary/30"></span>
+                    Contact Us
+                </span>
+            </div>
+            <h2 class="text-5xl lg:text-7xl font-display font-black leading-[0.95] tracking-tighter mb-12" data-aos="text-reveal" data-aos-duration="1000" data-aos-once="false">
+              Get in <br/><span class="text-primary underline decoration-primary/20 underline-offset-[12px]">Touch</span>
             </h2>
             
-            <p class="text-lg text-muted-foreground font-medium leading-relaxed max-w-md mb-16">
+            <p class="text-lg text-muted-foreground font-medium leading-relaxed max-w-md mb-16" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100" data-aos-once="false">
               Reach out to our intelligence team for protocol support or enterprise inquiries. We maintain active sessions 24/7.
             </p>
 
@@ -410,7 +577,7 @@
                 </div>
                 <div>
                   <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Transmission Channel</p>
-                  <p class="text-lg font-display font-black tracking-tight">contact@rentkos.com</p>
+                  <p class="text-lg font-display font-black tracking-tight">anzadevs@gmail.com</p>
                 </div>
               </div>
               
@@ -420,7 +587,7 @@
                 </div>
                 <div>
                   <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Voice Protocol</p>
-                  <p class="text-lg font-display font-black tracking-tight">+62 812 3456 7890</p>
+                  <p class="text-lg font-display font-black tracking-tight">+62 858 6042 8370</p>
                 </div>
               </div>
 
@@ -430,7 +597,7 @@
                 </div>
                 <div>
                   <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Command Center</p>
-                  <p class="text-lg font-display font-black tracking-tight">Jakarta, Indonesia</p>
+                  <p class="text-lg font-display font-black tracking-tight">Yogyakarta, Indonesia</p>
                 </div>
               </div>
             </div>
@@ -467,18 +634,20 @@
     </section>
 
     <!-- Premium Footer Section -->
-    <footer class="bg-white dark:bg-neutral-950 border-t border-foreground/5 py-16 relative overflow-hidden" data-aos="fade-up" data-aos-duration="1000" data-aos-once="false">
-      <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+    <footer class="bg-white dark:bg-neutral-950 pt-16 relative overflow-hidden flex flex-col justify-between" data-aos="fade-up" data-aos-duration="1000" data-aos-once="false">
+      
+      <!-- Content -->
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full mb-8">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 lg:gap-16">
           <div class="lg:col-span-3 space-y-6">
             <a href="/" class="flex items-center gap-2 group">
-              <img src="/favicon.svg" alt="RentKos" class="w-8 h-8 grayscale group-hover:grayscale-0 transition-all" />
+              <img src="/favicon.svg" alt="Nineventory" class="h-8 w-auto transition-all" />
               <span class="font-display font-black text-2xl tracking-tighter">
-                 RENT<span class="text-primary">KOS</span>
+                 NINE<span class="text-primary">VENTORY</span>
               </span>
             </a>
             <p class="text-sm text-muted-foreground font-medium leading-relaxed max-w-sm">
-              The definitive protocol for modern kost management. Scale your property flow with intelligent systems and robust infrastructure.
+              The definitive protocol for modern property management. Scale your property flow with intelligent systems and robust infrastructure.
             </p>
             <div class="flex gap-3">
                <a href="#" class="w-10 h-10 rounded-lg bg-foreground/[0.03] flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-white transition-all">
@@ -494,10 +663,10 @@
           </div>
           
           <div class="space-y-5">
-            <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-foreground">System</h4>
+            <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-foreground">Platform</h4>
             <ul class="space-y-2.5">
-              <li><a href="#features" class="text-xs font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5 group">Features <svg class="w-2.5 h-2.5 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></li>
-              <li><a href="#intelligence" class="text-xs font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5 group">Intelligence <svg class="w-2.5 h-2.5 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></li>
+              <li><a href="#about" class="text-xs font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5 group">About <svg class="w-2.5 h-2.5 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></li>
+              <li><a href="#services" class="text-xs font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5 group">Services <svg class="w-2.5 h-2.5 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></li>
               <li><a href="#" class="text-xs font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5 group">Pricing <svg class="w-2.5 h-2.5 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></li>
             </ul>
           </div>
@@ -505,8 +674,8 @@
           <div class="space-y-5">
             <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-foreground">Organization</h4>
             <ul class="space-y-2.5">
-              <li><a href="#" class="text-xs font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5 group">About Us <svg class="w-2.5 h-2.5 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></li>
-              <li><a href="#" class="text-xs font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5 group">Careers <svg class="w-2.5 h-2.5 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></li>
+              <li><a href="#partnerships" class="text-xs font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5 group">Partnerships <svg class="w-2.5 h-2.5 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></li>
+              <li><a href="#faq" class="text-xs font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5 group">FAQ <svg class="w-2.5 h-2.5 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></li>
               <li><a href="#" class="text-xs font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1.5 group">Security <svg class="w-2.5 h-2.5 opacity-0 -translate-y-0.5 translate-x-0.5 group-hover:opacity-100 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a></li>
             </ul>
           </div>
@@ -521,18 +690,36 @@
           </div>
         </div>
 
-        <div class="mt-16 pt-8 border-t border-foreground/5 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p class="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/40">
-            &copy; {{ date('Y') }} RENTKOS. Engineered by Intelligence. All sessions recorded.
-          </p>
-          <div class="flex gap-8 text-[10px] font-black uppercase tracking-[0.1em] text-muted-foreground/20">
-             <div class="flex items-center gap-2">
-                <div class="w-1 h-1 rounded-full bg-green-500 animate-pulse"></div>
-                <span>V1.0.0-STABLE</span>
-             </div>
-             <span>ID-JKT-ACTIVE</span>
-          </div>
         </div>
+      </div>
+
+      <!-- Footer Bottom with Watermark -->
+      <div class="w-full relative mt-16">
+          <!-- The Divider and Text -->
+          <div class="relative w-full border-t border-foreground/20 pb-12 pt-12 px-6 lg:px-12 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 md:gap-6">
+              
+              <!-- The Watermark -->
+              <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100vw] overflow-hidden text-center pointer-events-none select-none z-0">
+                  <!-- Light mode watermark -->
+                  <span class="text-[16vw] leading-none font-display font-black tracking-tighter text-transparent dark:hidden opacity-30" style="-webkit-text-stroke: 2px rgba(0,0,0,0.15); white-space: nowrap;">
+                    NINEVENTORY
+                  </span>
+                  <!-- Dark mode watermark -->
+                  <span class="text-[16vw] leading-none font-display font-black tracking-tighter text-transparent hidden dark:inline opacity-20" style="-webkit-text-stroke: 2px rgba(255,255,255,0.15); white-space: nowrap;">
+                    NINEVENTORY
+                  </span>
+              </div>
+
+              <p class="text-[10px] font-black uppercase tracking-[0.3em] text-foreground relative z-10 font-medium text-center md:text-left leading-relaxed">
+                &copy; {{ date('Y') }} NINEVENTORY. ENGINEERED BY <a href="https://www.anzdev.space" target="_blank" class="hover:text-primary transition-colors underline decoration-foreground/20 underline-offset-4 font-black">ANZADEV.SPACE</a>.<br class="block md:hidden" /> ALL SESSIONS RECORDED.
+              </p>
+              <div class="flex gap-8 text-[10px] font-black uppercase tracking-[0.1em] text-foreground relative z-10 font-medium justify-center md:justify-end w-full md:w-auto">
+                 <div class="flex items-center gap-2">
+                    <div class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></div>
+                    <span>LARAVEL v{{ app()->version() }}</span>
+                 </div>
+              </div>
+          </div>
       </div>
     </footer>
 
@@ -542,8 +729,8 @@
         AOS.init({
             offset: 120, // Offset (in px) from the original trigger point
             delay: 0, // Values from 0 to 3000, with step 50ms
-            duration: 800, // Values from 0 to 3000, with step 50ms
-            easing: 'ease-out-cubic', // Default easing for AOS animations
+            duration: 1500, // Make animations ultra smooth and long
+            easing: 'ease-out-cubic', // Use standard ultra-smooth cubic easing
             once: false, // Whether animation should happen only once - while scrolling down
             mirror: true, // Whether elements should animate out while scrolling past them
         });

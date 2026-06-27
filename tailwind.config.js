@@ -24,6 +24,7 @@ export default {
                 primary: {
                     DEFAULT: "var(--primary)",
                     foreground: "hsl(var(--primary-foreground) / <alpha-value>)",
+                    orange: "var(--primary)",
                 },
                 secondary: {
                     DEFAULT: "hsl(var(--secondary) / <alpha-value>)",
