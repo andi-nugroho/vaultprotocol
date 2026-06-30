@@ -11,4 +11,4 @@ const pool = connectionString ? new Pool({ connectionString }) : null;
 const adapter = pool ? new PrismaPg(pool as never) : null;
 
 // Pass adapter to Prisma Client as required by Prisma 7+
-export const prisma = new PrismaClient(adapter ? { adapter } : undefined);
+export const prisma = adapter ? new PrismaClient({ adapter }) : new PrismaClient();
