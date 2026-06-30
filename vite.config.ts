@@ -18,5 +18,11 @@ export default defineConfig({
 			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
 			adapter: adapter()
 		})
-	]
+	],
+	ssr: {
+		// GSAP is ESM-only and browser-only — exclude it from SSR bundling to prevent
+		// "Cannot use import statement outside a module" errors on Vercel serverless.
+		noExternal: ['gsap']
+	}
 });
+
