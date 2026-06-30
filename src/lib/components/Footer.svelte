@@ -24,13 +24,13 @@
 				</p>
 				<!-- Social Icons -->
 				<div class="flex items-center gap-4 text-[var(--color-brand-muted)] pt-4">
-					<a href="#" class="hover:text-white transition-colors" aria-label="GitHub">
+					<a href="/" class="hover:text-white transition-colors" aria-label="GitHub">
 						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
 					</a>
-					<a href="#" class="hover:text-white transition-colors" aria-label="Twitter">
+					<a href="/" class="hover:text-white transition-colors" aria-label="Twitter">
 						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
 					</a>
-					<a href="#" class="hover:text-white transition-colors" aria-label="YouTube">
+					<a href="/" class="hover:text-white transition-colors" aria-label="YouTube">
 						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
 					</a>
 				</div>
@@ -41,28 +41,40 @@
 				<div class="space-y-6">
 					<h3 class="font-bold tracking-widest uppercase text-white text-xs">System</h3>
 					<ul class="space-y-4">
-						<li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
-						<li><a href="#architecture" class="hover:text-white transition-colors">Architecture</a></li>
-						<li><a href="#" class="hover:text-white transition-colors">Security</a></li>
-						<li><a href="https://docs.vaultprotocol.web.id" class="hover:text-white transition-colors">API Docs</a></li>
+						{#each [
+							{ label: 'Features', href: '#features' },
+							{ label: 'Architecture', href: '#architecture' },
+							{ label: 'Security', href: '/' },
+							{ label: 'API Docs', href: 'https://docs.vaultprotocol.web.id' }
+						] as link}
+							<li><a href={link.href} class="group inline-flex items-center gap-1 hover:text-white transition-all hover:underline decoration-2 underline-offset-4 decoration-[var(--color-brand-primary)]">{link.label} <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 text-[var(--color-brand-primary)] opacity-70 group-hover:opacity-100"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></a></li>
+						{/each}
 					</ul>
 				</div>
 				<div class="space-y-6">
 					<h3 class="font-bold tracking-widest uppercase text-white text-xs">Organization</h3>
 					<ul class="space-y-4">
-						<li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
-						<li><a href="#architecture" class="hover:text-white transition-colors">Contributors</a></li>
-						<li><a href="#" class="hover:text-white transition-colors">Privacy</a></li>
-						<li><a href="#" class="hover:text-white transition-colors">Terms</a></li>
+						{#each [
+							{ label: 'About Us', href: '/' },
+							{ label: 'Contributors', href: '#architecture' },
+							{ label: 'Privacy', href: '/' },
+							{ label: 'Terms', href: '/' }
+						] as link}
+							<li><a href={link.href} class="group inline-flex items-center gap-1 hover:text-white transition-all hover:underline decoration-2 underline-offset-4 decoration-[var(--color-brand-primary)]">{link.label} <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 text-[var(--color-brand-primary)] opacity-70 group-hover:opacity-100"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></a></li>
+						{/each}
 					</ul>
 				</div>
 				<div class="space-y-6 hidden lg:block">
 					<h3 class="font-bold tracking-widest uppercase text-white text-xs">Support</h3>
 					<ul class="space-y-4">
-						<li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
-						<li><a href="#" class="hover:text-white transition-colors">Status</a></li>
-						<li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
-						<li><a href="#" class="hover:text-white transition-colors">Protocol</a></li>
+						{#each [
+							{ label: 'Help Center', href: '/' },
+							{ label: 'Status', href: '/' },
+							{ label: 'Contact', href: '/' },
+							{ label: 'Protocol', href: '/' }
+						] as link}
+							<li><a href={link.href} class="group inline-flex items-center gap-1 hover:text-white transition-all hover:underline decoration-2 underline-offset-4 decoration-[var(--color-brand-primary)]">{link.label} <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 text-[var(--color-brand-primary)] opacity-70 group-hover:opacity-100"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></a></li>
+						{/each}
 					</ul>
 				</div>
 			</div>

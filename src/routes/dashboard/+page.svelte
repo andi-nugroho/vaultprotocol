@@ -31,7 +31,7 @@
 
 	function handleLogout() {
 		// Hapus kunci dari memori
-		vaultState.masterKey = undefined;
+		vaultState.masterKey = null as any;
 		// Arahkan kembali ke halaman awal
 		window.location.href = '/';
 	}
@@ -160,12 +160,12 @@
 	</header>
 
 	<!-- Dashboard Content -->
-	<div class="flex-grow bg-[var(--color-brand-canvas)] p-6 lg:p-8 flex items-center justify-center">
+	<div class="flex-grow bg-[var(--color-brand-canvas)] p-4 md:p-6 lg:p-8 flex items-center justify-center">
 		<!-- "code-window-card" style wrapper for the vault -->
-		<div class="mx-auto flex h-[calc(100vh-140px)] w-full max-w-7xl overflow-hidden rounded-2xl bg-[var(--color-brand-surface-dark)] border border-[var(--color-brand-hairline)] shadow-[0_0_50px_rgba(0,0,0,0.4)]">
+		<div class="mx-auto flex flex-col md:flex-row h-[calc(100vh-120px)] md:h-[calc(100vh-140px)] w-full max-w-7xl overflow-hidden rounded-2xl bg-[var(--color-brand-surface-dark)] border border-[var(--color-brand-hairline)] shadow-[0_0_50px_rgba(0,0,0,0.4)]">
 		<!-- Left Sidebar: Vault List -->
 		<div
-			class="w-1/3 flex-shrink-0 border-r border-[var(--color-brand-surface-dark-elevated)] bg-[var(--color-brand-surface-dark)]"
+			class="w-full md:w-1/3 h-2/5 md:h-full flex flex-col flex-shrink-0 border-b md:border-b-0 md:border-r border-[var(--color-brand-surface-dark-elevated)] bg-[var(--color-brand-surface-dark)]"
 		>
 			<div
 				class="flex h-16 items-center justify-between border-b border-[var(--color-brand-surface-dark-elevated)] px-6"
@@ -194,7 +194,7 @@
 				</button>
 			</div>
 
-			<div class="h-full overflow-y-auto p-4 space-y-2">
+			<div class="flex-grow overflow-y-auto p-4 space-y-2">
 				{#if isLoading}
 					<div class="text-xs text-[var(--color-brand-muted)] text-center mt-4">
 						Memuat data tersandi...
@@ -221,7 +221,7 @@
 								>{item.type || 'note'}</span
 							>
 							<span class="text-xs text-[var(--color-brand-muted-soft)]"
-								>{new Date(item.updatedAt).toLocaleDateString()}</span
+								>{new Date(item.updatedAt || Date.now()).toLocaleDateString()}</span
 							>
 						</div>
 					</div>
@@ -230,23 +230,23 @@
 		</div>
 
 		<!-- Right Content: Editor -->
-		<div class="flex-grow bg-[var(--color-brand-surface-dark-soft)] p-8">
+		<div class="w-full md:w-2/3 h-3/5 md:h-full flex flex-col bg-[var(--color-brand-surface-dark-soft)] p-4 md:p-8">
 			{#if activeItem}
-				<div class="mb-6 flex items-center justify-between">
+				<div class="mb-4 md:mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
 					<input
 						bind:value={activeItem.title}
-						class="font-display text-3xl font-medium text-[var(--color-brand-on-dark)] bg-transparent border-b border-transparent hover:border-[var(--color-brand-surface-dark-elevated)] focus:border-[var(--color-brand-primary)] focus:outline-none transition-colors w-2/3"
+						class="font-display text-2xl md:text-3xl font-medium text-[var(--color-brand-on-dark)] bg-transparent border-b border-transparent hover:border-[var(--color-brand-surface-dark-elevated)] focus:border-[var(--color-brand-primary)] focus:outline-none transition-colors w-full sm:w-2/3"
 					/>
-					<div class="flex items-center gap-4">
+					<div class="flex items-center gap-2 md:gap-4 w-full sm:w-auto justify-between sm:justify-end">
 						<span
-							class="rounded-full bg-[var(--color-brand-surface-dark-elevated)] px-3 py-1 text-xs font-medium uppercase tracking-wider text-[var(--color-brand-primary)]"
+							class="rounded-full bg-[var(--color-brand-surface-dark-elevated)] px-3 py-1 text-[10px] md:text-xs font-medium uppercase tracking-wider text-[var(--color-brand-primary)] shrink-0"
 						>
 							Terdekripsi
 						</span>
 						<button
 							onclick={saveActiveItem}
 							disabled={isSaving}
-							class="rounded-md bg-[var(--color-brand-primary)] px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-[var(--color-brand-primary-active)] disabled:opacity-50"
+							class="rounded-md bg-[var(--color-brand-primary)] px-3 py-1.5 md:px-4 md:py-1.5 text-xs md:text-sm font-medium text-white transition-colors hover:bg-[var(--color-brand-primary-active)] disabled:opacity-50 shrink-0"
 						>
 							{isSaving ? 'Menyandikan...' : 'Simpan & Enkripsi'}
 						</button>
@@ -256,7 +256,7 @@
 				<!-- Code/Text Window -->
 				<textarea
 					bind:value={editorContent}
-					class="h-[calc(100%-80px)] w-full rounded-lg bg-[var(--color-brand-surface-dark)] p-6 font-mono text-sm text-[var(--color-brand-on-dark)] shadow-inner outline-none overflow-y-auto resize-none focus:ring-1 focus:ring-[var(--color-brand-primary)]"
+					class="flex-grow w-full rounded-lg bg-[var(--color-brand-surface-dark)] p-4 md:p-6 font-mono text-sm text-[var(--color-brand-on-dark)] shadow-inner outline-none overflow-y-auto resize-none focus:ring-1 focus:ring-[var(--color-brand-primary)]"
 					placeholder="Tulis rahasia di sini..."></textarea>
 			{:else}
 				<div

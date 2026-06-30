@@ -102,7 +102,7 @@
 
 			<p class="gsap-reveal-delay max-w-xl text-lg leading-relaxed text-[var(--color-brand-body)]">
 				VaultProtocol adalah platform manajemen kata sandi dan catatan rahasia berarsitektur
-				*Zero-Knowledge*. Data Anda dienkripsi secara eksklusif di peramban Anda sebelum melintasi
+				<span class="italic font-medium text-[var(--color-brand-ink)]">Zero-Knowledge</span>. Data Anda dienkripsi secara eksklusif di peramban Anda sebelum melintasi
 				jaringan. Kami tidak bisa membaca rahasia Anda, begitu pula peretas.
 			</p>
 

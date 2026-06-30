@@ -2,6 +2,7 @@
 	import './layout.css';
 	import TopNav from '$lib/components/TopNav.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import ProgressBar from '$lib/components/ProgressBar.svelte';
 	import favicon from '$lib/assets/favicon.svg';
 	import { page } from '$app/stores';
 
@@ -19,6 +20,8 @@
 	<link rel="icon" href={favicon} />
 	<title>VaultProtocol - Secure Digital Notes</title>
 </svelte:head>
+
+<ProgressBar />
 
 <div class="flex min-h-screen flex-col bg-[var(--color-brand-canvas)]">
 	{#if !isStandalonePage}
