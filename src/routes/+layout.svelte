@@ -3,8 +3,16 @@
 	import TopNav from '$lib/components/TopNav.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import favicon from '$lib/assets/favicon.svg';
+	import { page } from '$app/stores';
 
 	let { children } = $props();
+
+	// Halaman yang halamannya berdiri sendiri (tanpa navbar & footer landing page)
+	let isStandalonePage = $derived(
+		$page.url.pathname === '/login' || 
+		$page.url.pathname === '/register' || 
+		$page.url.pathname.startsWith('/dashboard')
+	);
 </script>
 
 <svelte:head>
@@ -12,12 +20,16 @@
 	<title>VaultProtocol - Secure Digital Notes</title>
 </svelte:head>
 
-<div class="flex min-h-screen flex-col">
-	<TopNav />
+<div class="flex min-h-screen flex-col bg-[var(--color-brand-canvas)]">
+	{#if !isStandalonePage}
+		<TopNav />
+	{/if}
 
 	<main class="flex-grow flex flex-col">
 		{@render children()}
 	</main>
 
-	<Footer />
+	{#if !isStandalonePage}
+		<Footer />
+	{/if}
 </div>

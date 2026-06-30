@@ -11,7 +11,7 @@
 	}
 </script>
 
-<header class="sticky top-0 z-50 flex h-16 w-full items-center border-b border-[var(--color-brand-hairline)] bg-[var(--color-brand-canvas)] px-6 lg:px-12">
+<header class="sticky top-0 z-50 flex h-20 w-full items-center border-b border-[var(--color-brand-hairline)] bg-[var(--color-brand-canvas)] px-6 lg:px-12">
 	<div class="flex w-full items-center justify-between mx-auto max-w-7xl">
 		<a href="/" class="flex items-center gap-2" aria-label="VaultProtocol Home">
 			<img src={logo} alt="Vault" class="h-6" />

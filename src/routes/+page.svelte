@@ -1,12 +1,72 @@
 <script lang="ts">
 	import worldLight from '$lib/assets/world-light.png';
 	import coinVideo from '$lib/assets/Coin-Falling3.webm';
+	import andiImg from '$lib/assets/andi.jpeg';
+	import tquilaImg from '$lib/assets/tquilaevm.jpeg';
+	import { onMount } from 'svelte';
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 
 	let activeFaq = $state<number | null>(null);
 
 	function toggleFaq(index: number) {
 		activeFaq = activeFaq === index ? null : index;
 	}
+
+	onMount(() => {
+		gsap.registerPlugin(ScrollTrigger);
+
+		// Animate Main Headings
+		const revealElements = document.querySelectorAll('.gsap-reveal');
+		revealElements.forEach((el) => {
+			gsap.fromTo(
+				el,
+				{
+					opacity: 0,
+					y: 40,
+					filter: 'blur(15px)'
+				},
+				{
+					opacity: 1,
+					y: 0,
+					filter: 'blur(0px)',
+					duration: 1.2,
+					ease: 'power3.out',
+					scrollTrigger: {
+						trigger: el,
+						start: 'top 90%', 
+						toggleActions: 'play reverse play reverse'
+					}
+				}
+			);
+		});
+
+		// Animate Subheadings with slight delay
+		const revealDelayElements = document.querySelectorAll('.gsap-reveal-delay');
+		revealDelayElements.forEach((el) => {
+			gsap.fromTo(
+				el,
+				{
+					opacity: 0,
+					y: 40,
+					filter: 'blur(15px)'
+				},
+				{
+					opacity: 1,
+					y: 0,
+					filter: 'blur(0px)',
+					duration: 1.2,
+					delay: 0.2, // Slight delay after heading
+					ease: 'power3.out',
+					scrollTrigger: {
+						trigger: el,
+						start: 'top 90%', 
+						toggleActions: 'play reverse play reverse'
+					}
+				}
+			);
+		});
+	});
 
 	const faqs = [
 		{
@@ -24,33 +84,29 @@
 	];
 
 	const contributors = [
-		{
-			name: 'Andi Nugroho',
-			role: 'Security Engineer & Fullstack Developer',
-			desc: 'Pengembang utama di balik arsitektur kriptografi Zero-Knowledge.',
-			initial: 'AN'
-		}
+		{ name: '@andidelouise', image: andiImg, link: '/contributors/andidelouise' },
+		{ name: '@tquilaevm', image: tquilaImg, link: '/contributors/tquilaevm' }
 	];
 </script>
 
-<div class="mx-auto w-full max-w-7xl px-6 py-24 lg:px-12 space-y-32">
+<div class="mx-auto w-full max-w-7xl px-6 py-24 lg:px-12 space-y-32 overflow-hidden">
 	<!-- Hero Band -->
 	<section class="flex flex-col gap-12 lg:flex-row lg:items-center">
 		<!-- Left: Typography & CTAs -->
 		<div class="flex-1 space-y-8">
 			<h1
-				class="font-display text-5xl leading-[1.05] tracking-tight text-[var(--color-brand-ink)] md:text-6xl lg:text-[64px]"
+				class="gsap-reveal font-display text-5xl leading-[1.05] tracking-tight text-[var(--color-brand-ink)] md:text-6xl lg:text-[64px]"
 			>
 				Brankas digital Anda,<br /> dikunci dengan pasti.
 			</h1>
 
-			<p class="max-w-xl text-lg leading-relaxed text-[var(--color-brand-body)]">
+			<p class="gsap-reveal-delay max-w-xl text-lg leading-relaxed text-[var(--color-brand-body)]">
 				VaultProtocol adalah platform manajemen kata sandi dan catatan rahasia berarsitektur
 				*Zero-Knowledge*. Data Anda dienkripsi secara eksklusif di peramban Anda sebelum melintasi
 				jaringan. Kami tidak bisa membaca rahasia Anda, begitu pula peretas.
 			</p>
 
-			<div class="flex flex-wrap items-center gap-4">
+			<div class="gsap-reveal-delay flex flex-wrap items-center gap-4">
 				<a
 					href="/register"
 					class="flex h-12 items-center justify-center rounded-md bg-[var(--color-brand-primary)] px-6 text-base font-medium text-[var(--color-brand-on-primary)] transition-colors hover:bg-[var(--color-brand-primary-active)]"
@@ -95,11 +151,11 @@
 	<section id="architecture" class="pt-12">
 		<!-- Top 2-col header -->
 		<div class="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-16">
-			<h2 class="flex-1 text-5xl md:text-6xl font-display font-medium text-[var(--color-brand-ink)] leading-tight">
+			<h2 class="gsap-reveal flex-1 text-5xl md:text-6xl font-display font-medium text-[var(--color-brand-ink)] leading-tight">
 				The <span class="text-[var(--color-brand-primary)]">Zero-Knowledge</span><br/> Architecture
 			</h2>
 			<div class="flex-1">
-				<p class="text-lg text-[var(--color-brand-muted)] max-w-lg leading-relaxed md:ml-auto">
+				<p class="gsap-reveal-delay text-lg text-[var(--color-brand-muted)] max-w-lg leading-relaxed md:ml-auto">
 					Pendekatan absolut terhadap privasi digital. Bangun infrastruktur catatan harian dan kata sandi Anda dengan keyakinan penuh, mengetahui bahwa rahasia Anda dilindungi oleh enkripsi lokal dan kepastian matematis.
 				</p>
 			</div>
@@ -169,13 +225,13 @@
 	<section id="features" class="pt-12">
 		<div class="flex flex-col lg:flex-row items-center gap-16 bg-[var(--color-brand-surface-dark)] p-8 md:p-16 rounded-[2rem] border border-[var(--color-brand-hairline)]">
 			<div class="flex-1 space-y-6">
-				<h2 class="text-4xl md:text-5xl font-display font-medium text-white leading-tight">
+				<h2 class="gsap-reveal text-4xl md:text-5xl font-display font-medium text-white leading-tight">
 					What is <span class="text-[#cc785c] bg-[#cc785c]/10 px-2 py-1 rounded-lg">VaultProtocol?</span>
 				</h2>
-				<p class="text-[var(--color-brand-muted)] text-lg leading-relaxed">
+				<p class="gsap-reveal-delay text-[var(--color-brand-muted)] text-lg leading-relaxed">
 					VaultProtocol adalah perwujudan dari keamanan absolut. Platform kami dirancang secara khusus untuk memastikan bahwa data Anda tidak pernah dapat diakses oleh pihak ketiga, bahkan oleh kami sendiri.
 				</p>
-				<p class="text-[var(--color-brand-muted-soft)] text-base leading-relaxed">
+				<p class="gsap-reveal-delay text-[var(--color-brand-muted-soft)] text-base leading-relaxed">
 					Berbeda dengan layanan cloud konvensional yang memegang kunci dekripsi Anda, kami memindahkan seluruh beban kriptografi ke perangkat klien. Kunci Master Anda (berupa derivasi PBKDF2) hanya berada sementara di RAM peramban, dan teks asli langsung berubah menjadi Ciphertext Base64 sebelum mengalir melewati jaringan internet.
 				</p>
 			</div>
@@ -197,27 +253,26 @@
 
 	<!-- Contributors Section -->
 	<section id="contributors" class="pt-12">
-		<div class="text-center mb-12">
-			<h2 class="text-3xl md:text-4xl font-display font-medium text-[var(--color-brand-ink)]">Contributors</h2>
-			<p class="text-[var(--color-brand-muted)] mt-4 max-w-2xl mx-auto">
+		<div class="text-center mb-16">
+			<h2 class="gsap-reveal text-4xl md:text-5xl font-display font-medium text-white">
+				The Vault <span class="text-[#cc785c] bg-[#cc785c]/10 px-3 py-1 rounded-xl">Contributors</span>
+			</h2>
+			<p class="gsap-reveal-delay text-[var(--color-brand-muted)] mt-4 max-w-2xl mx-auto">
 				Tim insinyur dan peneliti keamanan yang mewujudkan infrastruktur ini.
 			</p>
 		</div>
 
-		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 justify-center">
+		<div class="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
 			{#each contributors as c}
-				<div class="p-6 rounded-2xl bg-[var(--color-brand-surface-card)] border border-[var(--color-brand-hairline)] hover:border-[var(--color-brand-primary)] transition-colors">
-					<div class="flex items-center gap-4 mb-4">
-						<div class="w-12 h-12 flex items-center justify-center bg-[var(--color-brand-primary)] text-white rounded-full font-bold text-lg">
-							{c.initial}
-						</div>
-						<div>
-							<h3 class="font-semibold text-lg text-[var(--color-brand-ink)]">{c.name}</h3>
-							<p class="text-sm text-[var(--color-brand-primary)]">{c.role}</p>
-						</div>
+				<a href={c.link} class="relative block w-40 h-40 md:w-48 md:h-48 rounded-2xl overflow-hidden bg-[var(--color-brand-surface-card)] border border-[var(--color-brand-hairline)] group hover:scale-105 hover:border-[#cc785c] transition-all duration-300 shadow-lg cursor-pointer">
+					<!-- Background Avatar -->
+					<img src={c.image} alt={c.name} class="absolute inset-0 w-full h-full object-cover" />
+					
+					<!-- Middle Banner -->
+					<div class="absolute inset-x-0 top-1/2 -translate-y-1/2 bg-black/60 backdrop-blur-sm py-2.5 group-hover:bg-black/80 transition-colors border-y border-white/10">
+						<p class="text-center text-sm md:text-base font-bold text-white tracking-wide">{c.name}</p>
 					</div>
-					<p class="text-sm text-[var(--color-brand-body)] leading-relaxed">{c.desc}</p>
-				</div>
+				</a>
 			{/each}
 		</div>
 	</section>
@@ -226,7 +281,7 @@
 	<section class="pt-12 pb-24">
 		<div class="max-w-3xl mx-auto">
 			<div class="text-center mb-12">
-				<h2 class="text-3xl md:text-4xl font-display font-medium text-[var(--color-brand-ink)]">Pertanyaan Seputar Keamanan</h2>
+				<h2 class="gsap-reveal text-3xl md:text-4xl font-display font-medium text-[var(--color-brand-ink)]">Pertanyaan Seputar Keamanan</h2>
 			</div>
 
 			<div class="space-y-4">

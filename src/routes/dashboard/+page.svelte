@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { vaultState } from '$lib/state.svelte';
 	import { encryptData, decryptData } from '$lib/utils/crypto';
+	import logo from '$lib/assets/logo.svg';
 
 	interface VaultItem {
 		id?: string;
@@ -27,6 +28,13 @@
 		}
 		await fetchItems();
 	});
+
+	function handleLogout() {
+		// Hapus kunci dari memori
+		vaultState.masterKey = undefined;
+		// Arahkan kembali ke halaman awal
+		window.location.href = '/';
+	}
 
 	async function fetchItems() {
 		isLoading = true;
@@ -126,12 +134,35 @@
 	<title>Dashboard | VaultProtocol</title>
 </svelte:head>
 
-<!-- We apply a negative margin if we need full bleed, or we just pad it -->
-<div class="flex-grow bg-[var(--color-brand-canvas)] p-6 lg:p-12">
-	<!-- "code-window-card" style wrapper for the vault -->
-	<div
-		class="mx-auto flex h-[calc(100vh-200px)] w-full max-w-7xl overflow-hidden rounded-xl bg-[var(--color-brand-surface-dark)] border border-[var(--color-brand-surface-dark-elevated)] shadow-2xl"
-	>
+<div class="min-h-screen flex flex-col bg-[var(--color-brand-surface-dark)]">
+	<!-- Dashboard Header -->
+	<header class="h-16 border-b border-[var(--color-brand-hairline)] bg-[var(--color-brand-surface-card)] flex items-center justify-between px-6 lg:px-12 shrink-0">
+		<div class="flex items-center gap-3">
+			<img src={logo} alt="VaultProtocol" class="h-6" />
+		</div>
+		<div class="flex items-center gap-4 md:gap-6">
+			<span class="hidden md:flex items-center gap-2 text-xs font-medium text-[var(--color-brand-muted)] tracking-wide">
+				<span class="relative flex h-2 w-2">
+				  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+				  <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+				</span>
+				Sesi Terenkripsi (RAM-Only)
+			</span>
+			<div class="h-4 w-px bg-[var(--color-brand-hairline)] hidden md:block"></div>
+			<button 
+				onclick={handleLogout} 
+				class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--color-brand-muted)] hover:text-white hover:bg-red-500/20 border border-transparent hover:border-red-500/30 transition-all"
+			>
+				<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+				Kunci & Keluar
+			</button>
+		</div>
+	</header>
+
+	<!-- Dashboard Content -->
+	<div class="flex-grow bg-[var(--color-brand-canvas)] p-6 lg:p-8 flex items-center justify-center">
+		<!-- "code-window-card" style wrapper for the vault -->
+		<div class="mx-auto flex h-[calc(100vh-140px)] w-full max-w-7xl overflow-hidden rounded-2xl bg-[var(--color-brand-surface-dark)] border border-[var(--color-brand-hairline)] shadow-[0_0_50px_rgba(0,0,0,0.4)]">
 		<!-- Left Sidebar: Vault List -->
 		<div
 			class="w-1/3 flex-shrink-0 border-r border-[var(--color-brand-surface-dark-elevated)] bg-[var(--color-brand-surface-dark)]"
@@ -235,5 +266,6 @@
 				</div>
 			{/if}
 		</div>
+	</div>
 	</div>
 </div>

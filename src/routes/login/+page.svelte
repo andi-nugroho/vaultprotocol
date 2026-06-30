@@ -3,6 +3,8 @@
 	import CryptoJS from 'crypto-js';
 	import { vaultState } from '$lib/state.svelte';
 	import { goto } from '$app/navigation';
+	import coinVideo from '$lib/assets/Coin-Falling3.webm';
+	import logo from '$lib/assets/logo.svg';
 
 	let email = $state('');
 	let masterPassword = $state('');
@@ -43,67 +45,94 @@
 	<title>Masuk | VaultProtocol</title>
 </svelte:head>
 
-<div class="flex min-h-[calc(100vh-64px-100px)] items-center justify-center py-12 px-6">
-	<!-- Main Login Card -->
-	<div
-		class="w-full max-w-md overflow-hidden rounded-2xl bg-[var(--color-brand-surface-card)] p-8 shadow-sm border border-[var(--color-brand-hairline)]"
+<div class="bg-[var(--color-brand-surface-dark)] min-h-screen flex items-center justify-center p-6 md:p-10 font-sans relative">
+	<a 
+		href="/" 
+		class="absolute top-6 left-6 md:top-10 md:left-10 flex items-center gap-2 text-sm font-medium text-[var(--color-brand-muted)] hover:text-white transition-colors z-10"
 	>
-		<h1 class="font-display text-3xl font-normal tracking-tight text-[var(--color-brand-ink)]">
-			Buka Brankas
-		</h1>
-		<p class="mt-2 text-sm text-[var(--color-brand-muted)]">
-			Kunci utama Anda akan diturunkan secara lokal untuk dekripsi.
-		</p>
+		<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+			<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+		</svg>
+		Kembali ke Beranda
+	</a>
 
-		<form onsubmit={handleLogin} class="mt-8 space-y-5">
-			<div>
-				<label for="email" class="block text-sm font-medium text-[var(--color-brand-ink)]"
-					>Alamat Email</label
-				>
-				<input
-					id="email"
-					type="email"
-					bind:value={email}
-					required
-					class="mt-1 block w-full rounded-md border border-[var(--color-brand-hairline)] bg-[var(--color-brand-canvas)] px-3 py-2 text-sm text-[var(--color-brand-ink)] placeholder:text-[var(--color-brand-muted-soft)] focus:border-[var(--color-brand-primary)] focus:outline-none focus:ring-1 focus:ring-[var(--color-brand-primary)]"
-					placeholder="nama@perusahaan.com"
-				/>
-			</div>
+	<div class="w-full max-w-sm md:max-w-4xl mt-12 md:mt-0">
+		<div class="bg-[var(--color-brand-surface-card)] rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.5)] overflow-hidden border border-[var(--color-brand-hairline)]">
+			<div class="grid md:grid-cols-2">
+				<!-- Form Side (order-2 on mobile, order-1 on desktop) -->
+				<div class="p-8 md:p-12 order-2 md:order-1 flex flex-col justify-center">
+					<form onsubmit={handleLogin} class="space-y-6">
+						<div class="flex flex-col items-center gap-3 text-center mb-8">
+							<img 
+								src={logo} 
+								alt="VaultProtocol" 
+								class="h-10 w-auto mb-2" 
+							/>
+							<h1 class="text-2xl font-bold text-white tracking-tight">Selamat Datang</h1>
+							<p class="text-[var(--color-brand-muted)] text-sm">Masuk untuk mendekripsi brankas Anda</p>
+						</div>
 
-			<div>
-				<label for="password" class="block text-sm font-medium text-[var(--color-brand-ink)]"
-					>Master Password</label
-				>
-				<input
-					id="password"
-					type="password"
-					bind:value={masterPassword}
-					required
-					class="mt-1 block w-full rounded-md border border-[var(--color-brand-hairline)] bg-[var(--color-brand-canvas)] px-3 py-2 text-sm text-[var(--color-brand-ink)] placeholder:text-[var(--color-brand-muted-soft)] focus:border-[var(--color-brand-primary)] focus:outline-none focus:ring-1 focus:ring-[var(--color-brand-primary)]"
-					placeholder="••••••••••••"
-				/>
-			</div>
+						{#if errorMsg}
+							<div class="bg-red-500/10 border border-red-500/50 text-red-400 px-4 py-3 rounded-lg text-sm">
+								{errorMsg}
+							</div>
+						{/if}
 
-			{#if errorMsg}
-				<div class="rounded-md bg-red-50 p-3 text-sm text-red-600 border border-red-200">
-					{errorMsg}
+						<div class="space-y-2">
+							<label for="email" class="block text-sm font-medium text-[var(--color-brand-muted-soft)]">Alamat Email</label>
+							<input
+								type="email"
+								id="email"
+								placeholder="nama@perusahaan.com"
+								required
+								bind:value={email}
+								class="w-full px-4 py-3 bg-[var(--color-brand-canvas)] border border-[var(--color-brand-hairline)] rounded-xl text-white placeholder-[var(--color-brand-muted)] focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-1 focus:ring-[var(--color-brand-primary)] transition"
+							/>
+						</div>
+
+						<div class="space-y-2">
+							<div class="flex items-center justify-between">
+								<label for="password" class="block text-sm font-medium text-[var(--color-brand-muted-soft)]">Master Password</label>
+								<span class="text-xs text-[var(--color-brand-muted)]">Kunci tidak bisa di-reset</span>
+							</div>
+							<input
+								type="password"
+								id="password"
+								required
+								bind:value={masterPassword}
+								class="w-full px-4 py-3 bg-[var(--color-brand-canvas)] border border-[var(--color-brand-hairline)] rounded-xl text-white placeholder-[var(--color-brand-muted)] focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-1 focus:ring-[var(--color-brand-primary)] transition"
+								placeholder="••••••••••••"
+							/>
+						</div>
+
+						<button
+							type="submit"
+							disabled={isSubmitting}
+							class="w-full mt-2 bg-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary-active)] text-white font-medium py-3.5 rounded-xl hover:shadow-[0_0_15px_rgba(204,120,92,0.4)] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+						>
+							{isSubmitting ? "Mendekripsi Kunci..." : "Masuk ke Brankas"}
+						</button>
+
+						<p class="text-center text-sm text-[var(--color-brand-muted)] pt-4">
+							Belum memiliki brankas? <a href="/register" class="text-[var(--color-brand-primary)] hover:text-white font-medium hover:underline transition-colors">Daftar sekarang</a>
+						</p>
+					</form>
 				</div>
-			{/if}
 
-			<button
-				type="submit"
-				disabled={isSubmitting}
-				class="mt-6 flex w-full items-center justify-center rounded-md bg-[var(--color-brand-primary)] px-4 py-2.5 text-sm font-medium text-[var(--color-brand-on-primary)] transition-all hover:bg-[var(--color-brand-primary-active)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-primary)] focus:ring-offset-2 focus:ring-offset-[var(--color-brand-surface-card)] disabled:opacity-50 disabled:cursor-not-allowed"
-			>
-				{isSubmitting ? 'Membuka...' : 'Dekripsi & Masuk'}
-			</button>
-		</form>
-
-		<div class="mt-6 text-center text-sm text-[var(--color-brand-muted)]">
-			Belum memiliki brankas?
-			<a href="/register" class="font-medium text-[var(--color-brand-primary)] hover:underline"
-				>Buat di sini</a
-			>
+				<!-- Video Side (order-1 on mobile, order-2 on desktop) -->
+				<div class="relative h-56 md:h-auto order-1 md:order-2 bg-black overflow-hidden border-b md:border-b-0 md:border-l border-[var(--color-brand-hairline)]">
+					<video
+						autoplay
+						loop
+						muted
+						playsinline
+						class="absolute inset-0 w-full h-full object-cover opacity-80"
+						src={coinVideo}
+					></video>
+					<div class="absolute inset-0 bg-gradient-to-tr from-[var(--color-brand-surface-card)] to-transparent opacity-80 md:opacity-100"></div>
+					<div class="absolute inset-0 bg-gradient-to-t from-[var(--color-brand-surface-card)] md:from-transparent via-transparent to-transparent"></div>
+				</div>
+			</div>
 		</div>
 	</div>
 </div>
