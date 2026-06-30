@@ -25,6 +25,13 @@ export const POST: RequestHandler = async ({ request }) => {
 		return json({ success: true, userId: user.id });
 	} catch (e) {
 		console.error(e);
-		return json({ error: 'Terjadi kesalahan pada server', details: String(e), stack: e instanceof Error ? e.stack : undefined }, { status: 500 });
+		return json(
+			{
+				error: 'Terjadi kesalahan pada server',
+				details: String(e),
+				stack: e instanceof Error ? e.stack : undefined
+			},
+			{ status: 500 }
+		);
 	}
 };

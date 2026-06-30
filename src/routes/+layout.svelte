@@ -10,9 +10,9 @@
 
 	// Halaman yang halamannya berdiri sendiri (tanpa navbar & footer landing page)
 	let isStandalonePage = $derived(
-		$page.url.pathname === '/login' || 
-		$page.url.pathname === '/register' || 
-		$page.url.pathname.startsWith('/dashboard')
+		$page.url.pathname === '/login' ||
+			$page.url.pathname === '/register' ||
+			$page.url.pathname.startsWith('/dashboard')
 	);
 </script>
 

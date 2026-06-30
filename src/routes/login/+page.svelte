@@ -45,41 +45,59 @@
 	<title>Masuk | VaultProtocol</title>
 </svelte:head>
 
-<div class="bg-[var(--color-brand-surface-dark)] min-h-screen flex items-center justify-center p-6 md:p-10 font-sans relative">
-	<a 
-		href="/" 
+<div
+	class="bg-[var(--color-brand-surface-dark)] min-h-screen flex items-center justify-center p-6 md:p-10 font-sans relative"
+>
+	<a
+		href="/"
 		class="absolute top-6 left-6 md:top-10 md:left-10 flex items-center gap-2 text-sm font-medium text-[var(--color-brand-muted)] hover:text-white transition-colors z-10"
 	>
-		<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-			<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			width="16"
+			height="16"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+		>
+			<path d="m12 19-7-7 7-7" /><path d="M19 12H5" />
 		</svg>
 		Kembali ke Beranda
 	</a>
 
 	<div class="w-full max-w-sm md:max-w-4xl mt-12 md:mt-0">
-		<div class="bg-[var(--color-brand-surface-card)] rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.5)] overflow-hidden border border-[var(--color-brand-hairline)]">
+		<div
+			class="bg-[var(--color-brand-surface-card)] rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.5)] overflow-hidden border border-[var(--color-brand-hairline)]"
+		>
 			<div class="grid md:grid-cols-2">
 				<!-- Form Side (order-2 on mobile, order-1 on desktop) -->
 				<div class="p-8 md:p-12 order-2 md:order-1 flex flex-col justify-center">
 					<form onsubmit={handleLogin} class="space-y-6">
 						<div class="flex flex-col items-center gap-3 text-center mb-8">
-							<img 
-								src={logo} 
-								alt="VaultProtocol" 
-								class="h-10 w-auto mb-2" 
-							/>
+							<img src={logo} alt="VaultProtocol" class="h-10 w-auto mb-2" />
 							<h1 class="text-2xl font-bold text-white tracking-tight">Selamat Datang</h1>
-							<p class="text-[var(--color-brand-muted)] text-sm">Masuk untuk mendekripsi brankas Anda</p>
+							<p class="text-[var(--color-brand-muted)] text-sm">
+								Masuk untuk mendekripsi brankas Anda
+							</p>
 						</div>
 
 						{#if errorMsg}
-							<div class="bg-red-500/10 border border-red-500/50 text-red-400 px-4 py-3 rounded-lg text-sm">
+							<div
+								class="bg-red-500/10 border border-red-500/50 text-red-400 px-4 py-3 rounded-lg text-sm"
+							>
 								{errorMsg}
 							</div>
 						{/if}
 
 						<div class="space-y-2">
-							<label for="email" class="block text-sm font-medium text-[var(--color-brand-muted-soft)]">Alamat Email</label>
+							<label
+								for="email"
+								class="block text-sm font-medium text-[var(--color-brand-muted-soft)]"
+								>Alamat Email</label
+							>
 							<input
 								type="email"
 								id="email"
@@ -92,8 +110,14 @@
 
 						<div class="space-y-2">
 							<div class="flex items-center justify-between">
-								<label for="password" class="block text-sm font-medium text-[var(--color-brand-muted-soft)]">Master Password</label>
-								<span class="text-xs text-[var(--color-brand-muted)]">Kunci tidak bisa di-reset</span>
+								<label
+									for="password"
+									class="block text-sm font-medium text-[var(--color-brand-muted-soft)]"
+									>Master Password</label
+								>
+								<span class="text-xs text-[var(--color-brand-muted)]"
+									>Kunci tidak bisa di-reset</span
+								>
 							</div>
 							<input
 								type="password"
@@ -110,17 +134,23 @@
 							disabled={isSubmitting}
 							class="w-full mt-2 bg-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary-active)] text-white font-medium py-3.5 rounded-xl hover:shadow-[0_0_15px_rgba(204,120,92,0.4)] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
 						>
-							{isSubmitting ? "Mendekripsi Kunci..." : "Masuk ke Brankas"}
+							{isSubmitting ? 'Mendekripsi Kunci...' : 'Masuk ke Brankas'}
 						</button>
 
 						<p class="text-center text-sm text-[var(--color-brand-muted)] pt-4">
-							Belum memiliki brankas? <a href="/register" class="text-[var(--color-brand-primary)] hover:text-white font-medium hover:underline transition-colors">Daftar sekarang</a>
+							Belum memiliki brankas? <a
+								href="/register"
+								class="text-[var(--color-brand-primary)] hover:text-white font-medium hover:underline transition-colors"
+								>Daftar sekarang</a
+							>
 						</p>
 					</form>
 				</div>
 
 				<!-- Video Side (order-1 on mobile, order-2 on desktop) -->
-				<div class="relative h-56 md:h-auto order-1 md:order-2 bg-black overflow-hidden border-b md:border-b-0 md:border-l border-[var(--color-brand-hairline)]">
+				<div
+					class="relative h-56 md:h-auto order-1 md:order-2 bg-black overflow-hidden border-b md:border-b-0 md:border-l border-[var(--color-brand-hairline)]"
+				>
 					<video
 						autoplay
 						loop
@@ -129,8 +159,12 @@
 						class="absolute inset-0 w-full h-full object-cover opacity-80"
 						src={coinVideo}
 					></video>
-					<div class="absolute inset-0 bg-gradient-to-tr from-[var(--color-brand-surface-card)] to-transparent opacity-80 md:opacity-100"></div>
-					<div class="absolute inset-0 bg-gradient-to-t from-[var(--color-brand-surface-card)] md:from-transparent via-transparent to-transparent"></div>
+					<div
+						class="absolute inset-0 bg-gradient-to-tr from-[var(--color-brand-surface-card)] to-transparent opacity-80 md:opacity-100"
+					></div>
+					<div
+						class="absolute inset-0 bg-gradient-to-t from-[var(--color-brand-surface-card)] md:from-transparent via-transparent to-transparent"
+					></div>
 				</div>
 			</div>
 		</div>
