@@ -1,5 +1,4 @@
 <script lang="ts">
-	import favicon from '$lib/assets/favicon.svg';
 	import logo from '$lib/assets/logo.svg';
 	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
@@ -15,8 +14,7 @@
 <header class="sticky top-0 z-50 flex h-16 w-full items-center border-b border-[var(--color-brand-hairline)] bg-[var(--color-brand-canvas)] px-6 lg:px-12">
 	<div class="flex w-full items-center justify-between mx-auto max-w-7xl">
 		<a href="/" class="flex items-center gap-2" aria-label="VaultProtocol Home">
-			<img src={favicon} alt="" class="h-8 w-8" />
-			<img src={logo} alt="VaultProtocol" class="h-5" />
+			<img src={logo} alt="Vault" class="h-6" />
 		</a>
 
 		{#if $page.url.pathname === '/'}
