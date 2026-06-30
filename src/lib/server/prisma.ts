@@ -16,5 +16,6 @@ const adapter = pool ? new PrismaPg(pool as never) : null;
 export const prisma = adapter
 	? new PrismaClient({ adapter })
 	: new PrismaClient({
+			// @ts-expect-error Prisma types and runtime are mismatched for serverless adapters
 			datasourceUrl: 'postgresql://dummy:dummy@localhost:5432/dummy'
 		});
