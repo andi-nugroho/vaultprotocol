@@ -3,19 +3,23 @@ import { Pool } from 'pg';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { env } from '$env/dynamic/private';
 
-const connectionString = env.DATABASE_URL || '';
+let prismaClientInstance: PrismaClient;
 
-// Prevent crashes during SvelteKit build process (e.g. GitHub Actions CI)
-// where DATABASE_URL might not be present.
-const pool = connectionString ? new Pool({ connectionString }) : null;
-const adapter = pool ? new PrismaPg(pool as never) : null;
-
-// Pass adapter to Prisma Client as required by Prisma 7+
-// If no DATABASE_URL is present (e.g., during CI build), we pass a dummy URL
-// to satisfy PrismaClient initialization checks without crashing.
-export const prisma = adapter
-	? new PrismaClient({ adapter })
-	: new PrismaClient({
-			// @ts-expect-error Prisma types and runtime are mismatched for serverless adapters
-			datasourceUrl: 'postgresql://dummy:dummy@localhost:5432/dummy'
-		});
+// We use a Proxy to defer the initialization of PrismaClient until it's actually used.
+// This completely prevents PrismaClientInitializationError during SvelteKit build (CI)
+// because the build process never actually queries the database.
+export const prisma = new Proxy({} as PrismaClient, {
+	get(target, prop) {
+		if (!prismaClientInstance) {
+			const connStr = env.DATABASE_URL || process.env.DATABASE_URL;
+			if (!connStr) {
+				throw new Error('DATABASE_URL is not set in environment variables.');
+			}
+			const pool = new Pool({ connectionString: connStr });
+			const adapter = new PrismaPg(pool as never);
+			prismaClientInstance = new PrismaClient({ adapter });
+		}
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		return (prismaClientInstance as any)[prop];
+	}
+});
