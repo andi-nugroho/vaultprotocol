@@ -31,7 +31,7 @@
 
 	function handleLogout() {
 		// Hapus kunci dari memori
-		vaultState.masterKey = null as any;
+		vaultState.masterKey = null as never;
 		// Arahkan kembali ke halaman awal
 		window.location.href = '/';
 	}
@@ -52,7 +52,7 @@
 						const decryptedStr = decryptData(item.encryptedBlob!, item.iv!, vaultState.masterKey!);
 						const parsed = JSON.parse(decryptedStr);
 						return { ...item, ...parsed };
-					} catch (e) {
+					} catch {
 						return { ...item, title: 'Error Decrypting', content: 'Kunci salah atau data rusak' };
 					}
 				});

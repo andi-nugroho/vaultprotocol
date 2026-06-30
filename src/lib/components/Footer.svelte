@@ -87,7 +87,7 @@
 				<div class="space-y-6">
 					<h3 class="font-bold tracking-widest uppercase text-white text-xs">System</h3>
 					<ul class="space-y-4">
-						{#each [{ label: 'Features', href: '#features' }, { label: 'Architecture', href: '#architecture' }, { label: 'Security', href: '/' }, { label: 'API Docs', href: 'https://docs.vaultprotocol.web.id' }] as link}
+						{#each [{ label: 'Features', href: '#features' }, { label: 'Architecture', href: '#architecture' }, { label: 'Security', href: '/' }, { label: 'API Docs', href: 'https://docs.vaultprotocol.web.id' }] as link (link.label)}
 							<li>
 								<a
 									href={link.href}
@@ -114,7 +114,7 @@
 				<div class="space-y-6">
 					<h3 class="font-bold tracking-widest uppercase text-white text-xs">Organization</h3>
 					<ul class="space-y-4">
-						{#each [{ label: 'About Us', href: '/' }, { label: 'Contributors', href: '#architecture' }, { label: 'Privacy', href: '/' }, { label: 'Terms', href: '/' }] as link}
+						{#each [{ label: 'About Us', href: '/' }, { label: 'Contributors', href: '/' }, { label: 'Privacy', href: '/' }, { label: 'Terms', href: '/' }] as link (link.label)}
 							<li>
 								<a
 									href={link.href}
@@ -141,7 +141,7 @@
 				<div class="space-y-6 hidden lg:block">
 					<h3 class="font-bold tracking-widest uppercase text-white text-xs">Support</h3>
 					<ul class="space-y-4">
-						{#each [{ label: 'Help Center', href: '/' }, { label: 'Status', href: '/' }, { label: 'Contact', href: '/' }, { label: 'Protocol', href: '/' }] as link}
+						{#each [{ label: 'Help Center', href: '/' }, { label: 'Status', href: '/' }, { label: 'Contact', href: '/' }, { label: 'Protocol', href: '/' }] as link (link.label)}
 							<li>
 								<a
 									href={link.href}
@@ -185,7 +185,7 @@
 					<span>V1.0.0-STABLE</span>
 				</div>
 				<span class="hidden md:inline">ID-JKT-ACTIVE</span>
-				<span class="font-bold text-[var(--color-brand-body)]">@ANDI-NUGROHO</span>
+				<span class="font-bold text-[var(--color-brand-body)]">@andidelouise</span>
 			</div>
 		</div>
 	</div>

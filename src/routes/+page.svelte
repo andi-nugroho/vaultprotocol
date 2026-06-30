@@ -399,7 +399,7 @@
 		</div>
 
 		<div class="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
-			{#each contributors as c}
+			{#each contributors as c (c.name)}
 				<a
 					href={c.link}
 					class="relative block w-40 h-40 md:w-48 md:h-48 rounded-2xl overflow-hidden bg-[var(--color-brand-surface-card)] border border-[var(--color-brand-hairline)] group hover:scale-105 hover:border-[#cc785c] transition-all duration-300 shadow-lg cursor-pointer"
@@ -432,7 +432,7 @@
 			</div>
 
 			<div class="space-y-4">
-				{#each faqs as faq, i}
+				{#each faqs as faq, i (i)}
 					<div
 						class="border border-[var(--color-brand-hairline)] rounded-xl bg-[var(--color-brand-surface-card)] overflow-hidden transition-all duration-300 ease-in-out"
 					>

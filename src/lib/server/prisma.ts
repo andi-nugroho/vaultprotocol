@@ -10,7 +10,7 @@ if (!connectionString) {
 }
 
 const pool = new Pool({ connectionString });
-const adapter = new PrismaPg(pool as any);
+const adapter = new PrismaPg(pool as never);
 
 // Pass adapter to Prisma Client as required by Prisma 7+
 export const prisma = new PrismaClient({ adapter });
