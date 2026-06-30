@@ -11,4 +11,8 @@ const pool = connectionString ? new Pool({ connectionString }) : null;
 const adapter = pool ? new PrismaPg(pool as never) : null;
 
 // Pass adapter to Prisma Client as required by Prisma 7+
-export const prisma = adapter ? new PrismaClient({ adapter }) : new PrismaClient();
+// If no DATABASE_URL is present (e.g., during CI build), we pass a dummy URL 
+// to satisfy PrismaClient initialization checks without crashing.
+export const prisma = adapter 
+	? new PrismaClient({ adapter }) 
+	: new PrismaClient({ datasources: { db: { url: 'postgresql://dummy:dummy@localhost:5432/dummy' } } } as any);
