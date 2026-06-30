@@ -16,5 +16,5 @@ const adapter = pool ? new PrismaPg(pool as never) : null;
 export const prisma = adapter
 	? new PrismaClient({ adapter })
 	: new PrismaClient({
-			datasources: { db: { url: 'postgresql://dummy:dummy@localhost:5432/dummy' } }
-		} as never);
+			datasourceUrl: 'postgresql://dummy:dummy@localhost:5432/dummy'
+		});
