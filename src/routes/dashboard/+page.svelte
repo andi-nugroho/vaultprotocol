@@ -1,0 +1,239 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { vaultState } from '$lib/state.svelte';
+	import { encryptData, decryptData } from '$lib/utils/crypto';
+
+	interface VaultItem {
+		id?: string;
+		title?: string;
+		type?: string;
+		content?: string;
+		updatedAt?: string | Date;
+		encryptedBlob?: string;
+		iv?: string;
+	}
+
+	// Real state for Vault
+	let items = $state<VaultItem[]>([]);
+	let activeItem = $state<VaultItem | null>(null);
+	let isLoading = $state(true);
+	let isSaving = $state(false);
+
+	onMount(async () => {
+		if (!vaultState.masterKey) {
+			alert('Master Key tidak ditemukan di memori. Silakan login kembali.');
+			window.location.href = '/login';
+			return;
+		}
+		await fetchItems();
+	});
+
+	async function fetchItems() {
+		isLoading = true;
+		try {
+			const res = await fetch('/api/vault');
+			if (res.status === 401) {
+				window.location.href = '/login';
+				return;
+			}
+			const data = await res.json();
+			if (data.items) {
+				// Decrypt all items on the fly
+				items = data.items.map((item: VaultItem) => {
+					try {
+						const decryptedStr = decryptData(item.encryptedBlob!, item.iv!, vaultState.masterKey!);
+						const parsed = JSON.parse(decryptedStr);
+						return { ...item, ...parsed };
+					} catch (e) {
+						return { ...item, title: 'Error Decrypting', content: 'Kunci salah atau data rusak' };
+					}
+				});
+				if (items.length > 0) activeItem = items[0];
+			}
+		} catch {
+			console.error('Failed to load items');
+		} finally {
+			isLoading = false;
+		}
+	}
+
+	async function addNewItem() {
+		if (!vaultState.masterKey) return;
+
+		const newItem = {
+			title: 'Catatan Baru',
+			type: 'note',
+			content: 'Ketik rahasia Anda di sini...'
+		};
+
+		const plaintext = JSON.stringify(newItem);
+		const { ciphertext, iv } = encryptData(plaintext, vaultState.masterKey);
+
+		isSaving = true;
+		try {
+			const res = await fetch('/api/vault', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ encryptedBlob: ciphertext, iv })
+			});
+			if (res.ok) {
+				await fetchItems(); // refresh list
+			}
+		} catch {
+			console.error('Failed to save');
+		} finally {
+			isSaving = false;
+		}
+	}
+
+	let editorContent = $state('');
+
+	$effect(() => {
+		if (activeItem) {
+			editorContent = activeItem.content || '';
+		}
+	});
+
+	async function saveActiveItem() {
+		if (!activeItem || !vaultState.masterKey) return;
+		const updatedItem = {
+			title: activeItem.title,
+			type: activeItem.type,
+			content: editorContent
+		};
+		const plaintext = JSON.stringify(updatedItem);
+		const { ciphertext, iv } = encryptData(plaintext, vaultState.masterKey);
+
+		isSaving = true;
+		try {
+			// Using POST for both insert and update (for simplicity in this TA MVP)
+			const res = await fetch('/api/vault', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ encryptedBlob: ciphertext, iv })
+			});
+			if (res.ok) {
+				alert('Disimpan dan dienkripsi!');
+				await fetchItems();
+			}
+		} finally {
+			isSaving = false;
+		}
+	}
+</script>
+
+<svelte:head>
+	<title>Dashboard | VaultProtocol</title>
+</svelte:head>
+
+<!-- We apply a negative margin if we need full bleed, or we just pad it -->
+<div class="flex-grow bg-[var(--color-brand-canvas)] p-6 lg:p-12">
+	<!-- "code-window-card" style wrapper for the vault -->
+	<div
+		class="mx-auto flex h-[calc(100vh-200px)] w-full max-w-7xl overflow-hidden rounded-xl bg-[var(--color-brand-surface-dark)] border border-[var(--color-brand-surface-dark-elevated)] shadow-2xl"
+	>
+		<!-- Left Sidebar: Vault List -->
+		<div
+			class="w-1/3 flex-shrink-0 border-r border-[var(--color-brand-surface-dark-elevated)] bg-[var(--color-brand-surface-dark)]"
+		>
+			<div
+				class="flex h-16 items-center justify-between border-b border-[var(--color-brand-surface-dark-elevated)] px-6"
+			>
+				<h2 class="font-sans text-sm font-semibold text-[var(--color-brand-on-dark)]">
+					Vault Items
+				</h2>
+				<button
+					aria-label="Add new item"
+					onclick={addNewItem}
+					disabled={isSaving}
+					class="flex h-8 w-8 items-center justify-center rounded-md bg-[var(--color-brand-primary)] text-[var(--color-brand-on-primary)] hover:bg-[var(--color-brand-primary-active)] transition-colors disabled:opacity-50"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="16"
+						height="16"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg
+					>
+				</button>
+			</div>
+
+			<div class="h-full overflow-y-auto p-4 space-y-2">
+				{#if isLoading}
+					<div class="text-xs text-[var(--color-brand-muted)] text-center mt-4">
+						Memuat data tersandi...
+					</div>
+				{:else if items.length === 0}
+					<div class="text-xs text-[var(--color-brand-muted)] text-center mt-4">
+						Brankas kosong. Tambah baru!
+					</div>
+				{/if}
+				{#each items as item (item.id || Math.random())}
+					<!-- svelte-ignore a11y_click_events_have_key_events -->
+					<!-- svelte-ignore a11y_no_static_element_interactions -->
+					<div
+						class="cursor-pointer rounded-lg px-4 py-3 transition-colors {activeItem?.id === item.id
+							? 'bg-[var(--color-brand-surface-dark-elevated)] border border-[var(--color-brand-surface-dark-elevated)]'
+							: 'hover:bg-[var(--color-brand-surface-dark-soft)] border border-transparent'}"
+						onclick={() => (activeItem = item)}
+					>
+						<h3 class="truncate text-sm font-medium text-[var(--color-brand-on-dark)]">
+							{item.title || 'Tanpa Judul'}
+						</h3>
+						<div class="mt-1 flex items-center justify-between">
+							<span class="text-xs text-[var(--color-brand-on-dark-soft)] capitalize"
+								>{item.type || 'note'}</span
+							>
+							<span class="text-xs text-[var(--color-brand-muted-soft)]"
+								>{new Date(item.updatedAt).toLocaleDateString()}</span
+							>
+						</div>
+					</div>
+				{/each}
+			</div>
+		</div>
+
+		<!-- Right Content: Editor -->
+		<div class="flex-grow bg-[var(--color-brand-surface-dark-soft)] p-8">
+			{#if activeItem}
+				<div class="mb-6 flex items-center justify-between">
+					<input
+						bind:value={activeItem.title}
+						class="font-display text-3xl font-medium text-[var(--color-brand-on-dark)] bg-transparent border-b border-transparent hover:border-[var(--color-brand-surface-dark-elevated)] focus:border-[var(--color-brand-primary)] focus:outline-none transition-colors w-2/3"
+					/>
+					<div class="flex items-center gap-4">
+						<span
+							class="rounded-full bg-[var(--color-brand-surface-dark-elevated)] px-3 py-1 text-xs font-medium uppercase tracking-wider text-[var(--color-brand-primary)]"
+						>
+							Terdekripsi
+						</span>
+						<button
+							onclick={saveActiveItem}
+							disabled={isSaving}
+							class="rounded-md bg-[var(--color-brand-primary)] px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-[var(--color-brand-primary-active)] disabled:opacity-50"
+						>
+							{isSaving ? 'Menyandikan...' : 'Simpan & Enkripsi'}
+						</button>
+					</div>
+				</div>
+
+				<!-- Code/Text Window -->
+				<textarea
+					bind:value={editorContent}
+					class="h-[calc(100%-80px)] w-full rounded-lg bg-[var(--color-brand-surface-dark)] p-6 font-mono text-sm text-[var(--color-brand-on-dark)] shadow-inner outline-none overflow-y-auto resize-none focus:ring-1 focus:ring-[var(--color-brand-primary)]"
+					placeholder="Tulis rahasia di sini..."></textarea>
+			{:else}
+				<div
+					class="flex h-full items-center justify-center text-[var(--color-brand-on-dark-soft)] text-sm"
+				>
+					Pilih item untuk mendekripsi dan melihat isi.
+				</div>
+			{/if}
+		</div>
+	</div>
+</div>
