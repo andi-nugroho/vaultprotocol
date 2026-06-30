@@ -29,8 +29,14 @@ jobs:
           cache: 'pnpm'
 
       - run: pnpm install
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
       - run: pnpm run check
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
       - run: pnpm run lint
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
       - run: pnpm run build
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
