@@ -16,16 +16,21 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 function createPrismaClient(): PrismaClient {
-	const connectionString = process.env.DATABASE_URL || env.DATABASE_URL || '';
+	const connectionString = process.env.DATABASE_URL || env.DATABASE_URL;
+
+	// Provide a dummy connection string during CI builds where DATABASE_URL is undefined
+	const safeString =
+		connectionString ||
+		'postgresql://dummy:dummy@ep-dummy.eu-central-1.aws.neon.tech/neondb?sslmode=require';
 
 	if (!connectionString) {
 		console.warn(
-			'DATABASE_URL is not set. Prisma will use default configuration or fail at runtime.'
+			'DATABASE_URL is not set. Prisma is using a dummy connection string for build analysis. Runtime queries will fail.'
 		);
-		return new PrismaClient();
 	}
+
 	// Strip quotes if they exist
-	const cleanString = connectionString.replace(/^["']|["']$/g, '');
+	const cleanString = safeString.replace(/^["']|["']$/g, '');
 
 	// Initialize Neon Serverless pool configuration
 	const config = { connectionString: cleanString };
