@@ -185,7 +185,13 @@
 					<span>V1.0.0-STABLE</span>
 				</div>
 				<span class="hidden md:inline">ID-JKT-ACTIVE</span>
-				<a href="https://www.andidev.space" target="_blank" rel="noopener noreferrer" class="font-bold text-[var(--color-brand-body)] underline underline-offset-4 decoration-[var(--color-brand-muted)] hover:decoration-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] transition-colors">@andidelouise</a>
+				<a
+					href="https://www.andidev.space"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="font-bold text-[var(--color-brand-body)] underline underline-offset-4 decoration-[var(--color-brand-muted)] hover:decoration-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] transition-colors"
+					>@andidelouise</a
+				>
 			</div>
 		</div>
 	</div>

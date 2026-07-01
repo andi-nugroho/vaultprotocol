@@ -2,20 +2,22 @@
 	import tquilaImg from '$lib/assets/tquilaevm.jpeg';
 	import { vaultState } from '$lib/state.svelte';
 
-	const content = $derived({
-		EN: {
-			title: 'Frontend Engineer',
-			desc: 'Lead interface designer who formulates the premium visual identity and conceptualizes the reactive Split-Screen layout, ensuring VaultProtocol is not only secure, but elegant to use.',
-			github: 'View GitHub Profile',
-			back: 'Back to Contributors List'
-		},
-		ID: {
-			title: 'Frontend Engineer',
-			desc: 'Perancang antarmuka utama yang merumuskan identitas visual premium dan mengonsep tata letak reaktif Split-Screen, demi memastikan VaultProtocol tidak hanya aman, tetapi juga elegan untuk digunakan.',
-			github: 'Lihat Profil GitHub',
-			back: 'Kembali ke Daftar Kontributor'
-		}
-	}[vaultState.lang]);
+	const content = $derived(
+		{
+			EN: {
+				title: 'Frontend Engineer',
+				desc: 'Lead interface designer who formulates the premium visual identity and conceptualizes the reactive Split-Screen layout, ensuring VaultProtocol is not only secure, but elegant to use.',
+				github: 'View GitHub Profile',
+				back: 'Back to Contributors List'
+			},
+			ID: {
+				title: 'Frontend Engineer',
+				desc: 'Perancang antarmuka utama yang merumuskan identitas visual premium dan mengonsep tata letak reaktif Split-Screen, demi memastikan VaultProtocol tidak hanya aman, tetapi juga elegan untuk digunakan.',
+				github: 'Lihat Profil GitHub',
+				back: 'Kembali ke Daftar Kontributor'
+			}
+		}[vaultState.lang]
+	);
 </script>
 
 <svelte:head>
@@ -83,7 +85,8 @@
 					href="/#contributors"
 					class="text-[var(--color-brand-muted)] hover:text-white transition-colors text-sm flex items-center justify-center gap-2"
 				>
-					<span>&larr;</span> {content.back}
+					<span>&larr;</span>
+					{content.back}
 				</a>
 			</div>
 		</div>

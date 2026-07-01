@@ -6,7 +6,7 @@
 	import dollarVideo from '$lib/assets/Dollar-Sign2.mp4';
 	import vsolVideo from '$lib/assets/Vsol-Coin-Animation2.mp4';
 	import { onMount } from 'svelte';
-	import { fade } from 'svelte/transition';
+
 	import { gsap } from 'gsap';
 	import { vaultState } from '$lib/state.svelte';
 
@@ -115,6 +115,10 @@
 		{ name: '@tquilaevm', image: tquilaImg, link: '/contributors/tquilaevm' }
 	];
 </script>
+
+<svelte:head>
+	<title>VaultProtocol | Zero-Knowledge Architecture</title>
+</svelte:head>
 
 <div class="mx-auto w-full max-w-7xl px-6 py-24 lg:px-12 space-y-32 overflow-hidden">
 	<!-- Hero Band -->
@@ -390,10 +394,14 @@
 	<!-- About Us Section -->
 	<section id="about" class="pt-12">
 		<div class="mb-12">
-			<h2 class="gsap-reveal text-5xl md:text-6xl font-display font-medium text-[var(--color-brand-ink)] leading-tight">
+			<h2
+				class="gsap-reveal text-5xl md:text-6xl font-display font-medium text-[var(--color-brand-ink)] leading-tight"
+			>
 				About <span class="text-[var(--color-brand-primary)]">Us</span>
 			</h2>
-			<p class="gsap-reveal-delay mt-6 text-lg text-[var(--color-brand-muted)] max-w-2xl leading-relaxed">
+			<p
+				class="gsap-reveal-delay mt-6 text-lg text-[var(--color-brand-muted)] max-w-2xl leading-relaxed"
+			>
 				{vaultState.lang === 'ID'
 					? 'Pelajari lebih lanjut tentang misi dan visi kami di balik pembuatan VaultProtocol.'
 					: 'Learn more about our mission and vision behind the creation of VaultProtocol.'}
@@ -404,32 +412,7 @@
 		<div class="relative w-full overflow-hidden">
 			<!-- Track -->
 			<div class="flex items-center justify-center gap-4 transition-all duration-500 ease-in-out">
-				{#each [
-					{
-						step: "Step 1",
-						title_en: "Who We Are",
-						title_id: "Siapa Kami",
-						desc_en: "We are a highly dedicated team of security researchers and blockchain developers.",
-						desc_id: "Kami adalah tim peneliti keamanan dan developer blockchain yang berdedikasi tinggi.",
-						video: dollarVideo
-					},
-					{
-						step: "Step 2",
-						title_en: "Our Mission",
-						title_id: "Misi Kami",
-						desc_en: "To democratize absolute privacy for everyone through Zero-Knowledge architecture.",
-						desc_id: "Mendemokratisasikan privasi absolut untuk semua orang melalui arsitektur Zero-Knowledge.",
-						video: vsolVideo
-					},
-					{
-						step: "Step 3",
-						title_en: "Our Vision",
-						title_id: "Visi Kami",
-						desc_en: "Building a future where data ownership is truly yours and immutable.",
-						desc_id: "Membangun masa depan di mana kepemilikan data benar-benar milik Anda dan tak dapat diubah.",
-						video: vsolVideo
-					}
-				] as card, idx}
+				{#each [{ step: 'Step 1', title_en: 'Who We Are', title_id: 'Siapa Kami', desc_en: 'We are a highly dedicated team of security researchers and blockchain developers.', desc_id: 'Kami adalah tim peneliti keamanan dan developer blockchain yang berdedikasi tinggi.', video: dollarVideo }, { step: 'Step 2', title_en: 'Our Mission', title_id: 'Misi Kami', desc_en: 'To democratize absolute privacy for everyone through Zero-Knowledge architecture.', desc_id: 'Mendemokratisasikan privasi absolut untuk semua orang melalui arsitektur Zero-Knowledge.', video: vsolVideo }, { step: 'Step 3', title_en: 'Our Vision', title_id: 'Visi Kami', desc_en: 'Building a future where data ownership is truly yours and immutable.', desc_id: 'Membangun masa depan di mana kepemilikan data benar-benar milik Anda dan tak dapat diubah.', video: vsolVideo }] as card, idx (idx)}
 					{@const offset = idx - activeAboutCard}
 					{@const isActive = offset === 0}
 					{@const isPrev = offset === -1}
@@ -452,22 +435,50 @@
 							{#if isActive}
 								<!-- Active full card -->
 								<div class="flex flex-col md:flex-row w-full p-4 gap-4 items-center">
-									<div class="w-full pl-0 md:pl-4 mb-8 md:mb-0 flex flex-col justify-center flex-1 space-y-4">
+									<div
+										class="w-full pl-0 md:pl-4 mb-8 md:mb-0 flex flex-col justify-center flex-1 space-y-4"
+									>
 										<p class="text-base text-[var(--color-brand-primary)]">{card.step}</p>
-										<h2 class="text-white text-2xl md:text-[36px] font-medium">{vaultState.lang === 'ID' ? card.title_id : card.title_en}</h2>
-										<p class="text-base md:text-[22px] text-[var(--color-brand-muted)] leading-relaxed">{vaultState.lang === 'ID' ? card.desc_id : card.desc_en}</p>
+										<h2 class="text-white text-2xl md:text-[36px] font-medium">
+											{vaultState.lang === 'ID' ? card.title_id : card.title_en}
+										</h2>
+										<p
+											class="text-base md:text-[22px] text-[var(--color-brand-muted)] leading-relaxed"
+										>
+											{vaultState.lang === 'ID' ? card.desc_id : card.desc_en}
+										</p>
 									</div>
 									<div class="w-full md:w-auto flex justify-center md:justify-end flex-1">
-										<div class="bg-[#0e0e0e] border border-white/[8%] rounded-xl overflow-hidden w-full max-w-[280px] md:max-w-[320px] aspect-square">
-											<video src={card.video} preload="auto" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+										<div
+											class="bg-[#0e0e0e] border border-white/[8%] rounded-xl overflow-hidden w-full max-w-[280px] md:max-w-[320px] aspect-square"
+										>
+											<video
+												src={card.video}
+												preload="auto"
+												autoplay
+												loop
+												muted
+												playsinline
+												class="w-full h-full object-cover"
+											></video>
 										</div>
 									</div>
 								</div>
 							{:else}
 								<!-- Peeking side card - show only the video -->
 								<div class="w-full h-full min-h-[200px] md:min-h-[280px] p-2">
-									<div class="bg-[#0e0e0e] border border-white/[8%] rounded-xl overflow-hidden w-full h-full">
-										<video src={card.video} preload="auto" autoplay loop muted playsinline class="w-full h-full object-cover grayscale"></video>
+									<div
+										class="bg-[#0e0e0e] border border-white/[8%] rounded-xl overflow-hidden w-full h-full"
+									>
+										<video
+											src={card.video}
+											preload="auto"
+											autoplay
+											loop
+											muted
+											playsinline
+											class="w-full h-full object-cover grayscale"
+										></video>
 									</div>
 								</div>
 							{/if}
@@ -479,11 +490,13 @@
 
 		<!-- Pagination Dots -->
 		<div class="flex items-center justify-center gap-3 mt-8">
-			{#each [0, 1, 2] as dotIndex}
-				<button 
+			{#each [0, 1, 2] as dotIndex (dotIndex)}
+				<button
 					aria-label="Slide {dotIndex + 1}"
 					onclick={() => scrollToCard(dotIndex)}
-					class="rounded-full transition-all duration-300 {activeAboutCard === dotIndex ? 'bg-white w-6 h-2.5' : 'bg-white/30 w-2.5 h-2.5 hover:bg-white/50'}"
+					class="rounded-full transition-all duration-300 {activeAboutCard === dotIndex
+						? 'bg-white w-6 h-2.5'
+						: 'bg-white/30 w-2.5 h-2.5 hover:bg-white/50'}"
 				></button>
 			{/each}
 		</div>

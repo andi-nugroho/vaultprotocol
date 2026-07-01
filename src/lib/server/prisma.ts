@@ -17,17 +17,17 @@ if (process.env.NODE_ENV !== 'production') {
 
 function createPrismaClient(): PrismaClient {
 	const connectionString = process.env.DATABASE_URL || DATABASE_URL;
-	console.log("PRISMA CONNECTION STRING:", connectionString, "LENGTH:", connectionString?.length);
-	
+	console.log('PRISMA CONNECTION STRING:', connectionString, 'LENGTH:', connectionString?.length);
+
 	if (!connectionString) {
 		throw new Error('DATABASE_URL is not set in environment variables.');
 	}
 	// Strip quotes if they exist
 	const cleanString = connectionString.replace(/^["']|["']$/g, '');
-	
+
 	// Initialize Neon Serverless pool configuration
 	const config = { connectionString: cleanString };
-	
+
 	// Create Prisma Adapter for Neon Serverless
 	const adapter = new PrismaNeon(config);
 	return new PrismaClient({ adapter });
