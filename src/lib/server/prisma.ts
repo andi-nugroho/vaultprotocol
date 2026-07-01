@@ -1,7 +1,7 @@
 import { PrismaClient } from '@prisma/client';
 import { neonConfig } from '@neondatabase/serverless';
 import { PrismaNeon } from '@prisma/adapter-neon';
-import { DATABASE_URL } from '$env/static/private';
+import { env } from '$env/dynamic/private';
 import ws from 'ws';
 
 // Required for neon serverless connections in Node.js environments
@@ -16,11 +16,13 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 function createPrismaClient(): PrismaClient {
-	const connectionString = process.env.DATABASE_URL || DATABASE_URL;
-	console.log('PRISMA CONNECTION STRING:', connectionString, 'LENGTH:', connectionString?.length);
+	const connectionString = process.env.DATABASE_URL || env.DATABASE_URL || '';
 
 	if (!connectionString) {
-		throw new Error('DATABASE_URL is not set in environment variables.');
+		console.warn(
+			'DATABASE_URL is not set. Prisma will use default configuration or fail at runtime.'
+		);
+		return new PrismaClient();
 	}
 	// Strip quotes if they exist
 	const cleanString = connectionString.replace(/^["']|["']$/g, '');

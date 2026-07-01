@@ -420,7 +420,10 @@
 					{#if Math.abs(offset) <= 1}
 						<!-- Card visible: active center, prev/next peeking -->
 						<div
+							role="button"
+							tabindex="0"
 							onclick={() => !isActive && scrollToCard(idx)}
+							onkeydown={(e) => e.key === 'Enter' && !isActive && scrollToCard(idx)}
 							style="
 								flex-shrink: 0;
 								width: {isActive ? 'min(780px, 90vw)' : 'min(220px, 22vw)'};

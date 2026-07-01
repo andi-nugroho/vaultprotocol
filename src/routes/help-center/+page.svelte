@@ -70,6 +70,7 @@
 				class="w-full bg-[var(--color-brand-surface)] border border-[var(--color-brand-hairline)] rounded-full px-6 py-4 outline-none focus:border-[var(--color-brand-primary)] transition-colors shadow-sm"
 			/>
 			<button
+				aria-label="Search"
 				class="absolute right-2 top-2 bottom-2 bg-[var(--color-brand-primary)] text-white px-6 rounded-full font-medium hover:bg-black transition-colors"
 			>
 				<svg

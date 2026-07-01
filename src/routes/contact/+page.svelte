@@ -59,30 +59,33 @@
 		<div
 			class="bg-[var(--color-brand-surface)] border border-[var(--color-brand-hairline)] rounded-2xl p-8 shadow-sm"
 		>
-			<form class="space-y-6" on:submit|preventDefault>
+			<form class="space-y-6" onsubmit={(e) => e.preventDefault()}>
 				<div>
-					<label class="block text-sm font-bold tracking-wide uppercase mb-2"
+					<label for="name" class="block text-sm font-bold tracking-wide uppercase mb-2"
 						>{content.form.name}</label
 					>
 					<input
+						id="name"
 						type="text"
 						class="w-full bg-[var(--color-brand-canvas)] border border-[var(--color-brand-hairline)] rounded-xl px-4 py-3 outline-none focus:border-[var(--color-brand-primary)] transition-colors"
 					/>
 				</div>
 				<div>
-					<label class="block text-sm font-bold tracking-wide uppercase mb-2"
+					<label for="email" class="block text-sm font-bold tracking-wide uppercase mb-2"
 						>{content.form.email}</label
 					>
 					<input
+						id="email"
 						type="email"
 						class="w-full bg-[var(--color-brand-canvas)] border border-[var(--color-brand-hairline)] rounded-xl px-4 py-3 outline-none focus:border-[var(--color-brand-primary)] transition-colors"
 					/>
 				</div>
 				<div>
-					<label class="block text-sm font-bold tracking-wide uppercase mb-2"
+					<label for="message" class="block text-sm font-bold tracking-wide uppercase mb-2"
 						>{content.form.message}</label
 					>
 					<textarea
+						id="message"
 						rows="5"
 						class="w-full bg-[var(--color-brand-canvas)] border border-[var(--color-brand-hairline)] rounded-xl px-4 py-3 outline-none focus:border-[var(--color-brand-primary)] transition-colors resize-none"
 					></textarea>
