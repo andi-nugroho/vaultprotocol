@@ -2,6 +2,7 @@
 	import logo from '$lib/assets/logo.svg';
 	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
+	import { vaultState } from '$lib/state.svelte';
 
 	let isMenuOpen = $state(false);
 
@@ -16,6 +17,41 @@
 		isMenuOpen = false;
 	}
 </script>
+
+{#snippet langSwitcher()}
+	<div
+		class="flex items-center bg-[#F4F3EF] dark:bg-[var(--color-brand-surface-card)] p-1 rounded-full border border-black/5 dark:border-white/10 shrink-0"
+	>
+		<button
+			class="flex items-center justify-center gap-2 px-3 py-1.5 rounded-full text-sm font-bold transition-all {vaultState.lang ===
+			'ID'
+				? 'bg-[#2A342C] text-white shadow-sm'
+				: 'text-[#6D8390] hover:text-[#2A342C] dark:text-[var(--color-brand-muted)] dark:hover:text-white'}"
+			onclick={() => (vaultState.lang = 'ID')}
+		>
+			<img
+				src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/flags/4x3/id.svg"
+				alt="ID"
+				class="h-3.5 w-auto rounded-[2px]"
+			/>
+			ID
+		</button>
+		<button
+			class="flex items-center justify-center gap-2 px-3 py-1.5 rounded-full text-sm font-bold transition-all {vaultState.lang ===
+			'EN'
+				? 'bg-[#2A342C] text-white shadow-sm'
+				: 'text-[#6D8390] hover:text-[#2A342C] dark:text-[var(--color-brand-muted)] dark:hover:text-white'}"
+			onclick={() => (vaultState.lang = 'EN')}
+		>
+			<img
+				src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/flags/4x3/us.svg"
+				alt="EN"
+				class="h-3.5 w-auto rounded-[2px]"
+			/>
+			EN
+		</button>
+	</div>
+{/snippet}
 
 <header
 	class="sticky top-0 z-50 flex h-20 w-full items-center border-b border-[var(--color-brand-hairline)] bg-[var(--color-brand-canvas)] px-6 lg:px-12 relative"
@@ -32,6 +68,11 @@
 
 		{#if $page.url.pathname === '/'}
 			<nav class="hidden md:flex items-center gap-8 font-medium text-sm">
+				<a
+					href="#about"
+					class="text-[var(--color-brand-ink)] hover:text-[var(--color-brand-primary)] hover:underline decoration-2 underline-offset-8 transition-all"
+					>About</a
+				>
 				<a
 					href="#features"
 					class="text-[var(--color-brand-ink)] hover:text-[var(--color-brand-primary)] hover:underline decoration-2 underline-offset-8 transition-all"
@@ -52,28 +93,30 @@
 
 		<!-- Desktop Buttons -->
 		<div class="hidden md:flex items-center gap-4 relative z-[60]">
+			{@render langSwitcher()}
+
 			{#if $page.url.pathname === '/dashboard'}
 				<span
 					class="inline-block text-xs font-medium text-[var(--color-brand-primary)] bg-[var(--color-brand-surface-card)] px-3 py-1 rounded-full"
 				>
-					Kunci Master Aktif di RAM
+					{vaultState.lang === 'ID' ? 'Kunci Master Aktif di RAM' : 'Master Key Active in RAM'}
 				</span>
 				<button
 					onclick={handleLogout}
 					class="text-sm font-medium text-[var(--color-brand-ink)] hover:text-red-500 transition-colors"
-					>Kunci & Keluar</button
+					>{vaultState.lang === 'ID' ? 'Kunci & Keluar' : 'Lock & Exit'}</button
 				>
 			{:else if $page.url.pathname !== '/login' && $page.url.pathname !== '/register'}
 				<a
 					href="/login"
 					class="text-sm font-medium text-[var(--color-brand-ink)] hover:text-[var(--color-brand-primary)] transition-colors"
-					>Sign in</a
+					>{vaultState.lang === 'ID' ? 'Masuk' : 'Sign in'}</a
 				>
 				<a
 					href="/register"
-					class="flex h-10 items-center justify-center rounded-md bg-[var(--color-brand-primary)] px-5 text-sm font-medium text-[var(--color-brand-on-primary)] transition-colors hover:bg-[var(--color-brand-primary-active)]"
+					class="flex h-10 items-center justify-center rounded-full bg-[var(--color-brand-primary)] px-5 text-sm font-medium text-[var(--color-brand-on-primary)] transition-colors hover:bg-[var(--color-brand-primary-active)]"
 				>
-					Try VaultProtocol
+					{vaultState.lang === 'ID' ? 'Coba VaultProtocol' : 'Try VaultProtocol'}
 				</a>
 			{/if}
 		</div>
@@ -117,6 +160,24 @@
 			: 'translateY(20px)'}; transition: transform 0.5s ease-out 0.1s;"
 	>
 		{#if $page.url.pathname === '/'}
+			<a
+				href="#about"
+				class="group flex items-center gap-3 text-[var(--color-brand-ink)] hover:text-[var(--color-brand-primary)] hover:underline decoration-2 underline-offset-8 transition-all"
+				onclick={closeMenu}
+				>About Us <svg
+					xmlns="http://www.w3.org/2000/svg"
+					width="24"
+					height="24"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="3"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					class="transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 text-[var(--color-brand-primary)] opacity-70 group-hover:opacity-100"
+					><path d="M7 17L17 7" /><path d="M7 7h10v10" /></svg
+				></a
+			>
 			<a
 				href="#features"
 				class="group flex items-center gap-3 text-[var(--color-brand-ink)] hover:text-[var(--color-brand-primary)] hover:underline decoration-2 underline-offset-8 transition-all"
@@ -175,31 +236,37 @@
 
 		<div class="h-px w-24 bg-[var(--color-brand-hairline)] my-2"></div>
 
+		<!-- Mobile Lang Switcher -->
+		<div class="mb-2">
+			{@render langSwitcher()}
+		</div>
+
 		{#if $page.url.pathname === '/dashboard'}
 			<span
 				class="text-sm font-medium text-[var(--color-brand-primary)] bg-[var(--color-brand-surface-card)] px-4 py-2 rounded-full mb-2"
 			>
-				Kunci Aktif di RAM
+				{vaultState.lang === 'ID' ? 'Kunci Aktif di RAM' : 'Key Active in RAM'}
 			</span>
 			<button
 				onclick={() => {
 					closeMenu();
 					handleLogout();
 				}}
-				class="text-2xl font-medium text-red-500 transition-colors">Kunci & Keluar</button
+				class="text-2xl font-medium text-red-500 transition-colors"
+				>{vaultState.lang === 'ID' ? 'Kunci & Keluar' : 'Lock & Exit'}</button
 			>
 		{:else if $page.url.pathname !== '/login' && $page.url.pathname !== '/register'}
 			<a
 				href="/login"
 				class="text-[var(--color-brand-ink)] hover:text-[var(--color-brand-primary)] transition-colors"
-				onclick={closeMenu}>Sign in</a
+				onclick={closeMenu}>{vaultState.lang === 'ID' ? 'Masuk' : 'Sign in'}</a
 			>
 			<a
 				href="/register"
-				class="flex h-12 px-8 items-center justify-center rounded-xl bg-[var(--color-brand-primary)] text-xl font-medium text-[var(--color-brand-on-primary)] transition-colors hover:bg-[var(--color-brand-primary-active)]"
+				class="flex h-12 px-8 items-center justify-center rounded-full bg-[var(--color-brand-primary)] text-xl font-medium text-[var(--color-brand-on-primary)] transition-colors hover:bg-[var(--color-brand-primary-active)]"
 				onclick={closeMenu}
 			>
-				Try VaultProtocol
+				{vaultState.lang === 'ID' ? 'Coba VaultProtocol' : 'Try VaultProtocol'}
 			</a>
 		{/if}
 	</nav>

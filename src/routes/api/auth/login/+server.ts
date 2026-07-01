@@ -29,8 +29,8 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
 		});
 
 		return json({ success: true });
-	} catch (e) {
-		console.error(e);
+	} catch (error) {
+		console.error('Login error:', error);
 		return json({ error: 'Terjadi kesalahan' }, { status: 500 });
 	}
 };

@@ -22,7 +22,11 @@
 
 	onMount(async () => {
 		if (!vaultState.masterKey) {
-			alert('Master Key tidak ditemukan di memori. Silakan login kembali.');
+			alert(
+				vaultState.lang === 'ID'
+					? 'Master Key tidak ditemukan di memori. Silakan login kembali.'
+					: 'Master Key not found in memory. Please log in again.'
+			);
 			window.location.href = '/login';
 			return;
 		}
@@ -53,7 +57,14 @@
 						const parsed = JSON.parse(decryptedStr);
 						return { ...item, ...parsed };
 					} catch {
-						return { ...item, title: 'Error Decrypting', content: 'Kunci salah atau data rusak' };
+						return {
+							...item,
+							title: 'Error Decrypting',
+							content:
+								vaultState.lang === 'ID'
+									? 'Kunci salah atau data rusak'
+									: 'Wrong key or corrupted data'
+						};
 					}
 				});
 				if (items.length > 0) activeItem = items[0];
@@ -69,9 +80,10 @@
 		if (!vaultState.masterKey) return;
 
 		const newItem = {
-			title: 'Catatan Baru',
+			title: vaultState.lang === 'ID' ? 'Catatan Baru' : 'New Note',
 			type: 'note',
-			content: 'Ketik rahasia Anda di sini...'
+			content:
+				vaultState.lang === 'ID' ? 'Ketik rahasia Anda di sini...' : 'Type your secrets here...'
 		};
 
 		const plaintext = JSON.stringify(newItem);
@@ -121,7 +133,7 @@
 				body: JSON.stringify({ encryptedBlob: ciphertext, iv })
 			});
 			if (res.ok) {
-				alert('Disimpan dan dienkripsi!');
+				alert(vaultState.lang === 'ID' ? 'Disimpan dan dienkripsi!' : 'Saved and encrypted!');
 				await fetchItems();
 			}
 		} finally {
@@ -152,7 +164,7 @@
 					></span>
 					<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
 				</span>
-				Sesi Terenkripsi (RAM-Only)
+				{vaultState.lang === 'ID' ? 'Sesi Terenkripsi (RAM-Only)' : 'Encrypted Session (RAM-Only)'}
 			</span>
 			<div class="h-4 w-px bg-[var(--color-brand-hairline)] hidden md:block"></div>
 			<button
@@ -173,7 +185,7 @@
 						points="16 17 21 12 16 7"
 					/><line x1="21" y1="12" x2="9" y2="12" /></svg
 				>
-				Kunci & Keluar
+				{vaultState.lang === 'ID' ? 'Kunci & Keluar' : 'Lock & Exit'}
 			</button>
 		</div>
 	</header>
@@ -220,11 +232,13 @@
 				<div class="flex-grow overflow-y-auto p-4 space-y-2">
 					{#if isLoading}
 						<div class="text-xs text-[var(--color-brand-muted)] text-center mt-4">
-							Memuat data tersandi...
+							{vaultState.lang === 'ID' ? 'Memuat data tersandi...' : 'Loading encrypted data...'}
 						</div>
 					{:else if items.length === 0}
 						<div class="text-xs text-[var(--color-brand-muted)] text-center mt-4">
-							Brankas kosong. Tambah baru!
+							{vaultState.lang === 'ID'
+								? 'Brankas kosong. Tambah baru!'
+								: 'Vault is empty. Add new!'}
 						</div>
 					{/if}
 					{#each items as item (item.id || Math.random())}
@@ -238,7 +252,7 @@
 							onclick={() => (activeItem = item)}
 						>
 							<h3 class="truncate text-sm font-medium text-[var(--color-brand-on-dark)]">
-								{item.title || 'Tanpa Judul'}
+								{item.title || (vaultState.lang === 'ID' ? 'Tanpa Judul' : 'Untitled')}
 							</h3>
 							<div class="mt-1 flex items-center justify-between">
 								<span class="text-xs text-[var(--color-brand-on-dark-soft)] capitalize"
@@ -271,14 +285,20 @@
 							<span
 								class="rounded-full bg-[var(--color-brand-surface-dark-elevated)] px-3 py-1 text-[10px] md:text-xs font-medium uppercase tracking-wider text-[var(--color-brand-primary)] shrink-0"
 							>
-								Terdekripsi
+								{vaultState.lang === 'ID' ? 'Terdekripsi' : 'Decrypted'}
 							</span>
 							<button
 								onclick={saveActiveItem}
 								disabled={isSaving}
 								class="rounded-md bg-[var(--color-brand-primary)] px-3 py-1.5 md:px-4 md:py-1.5 text-xs md:text-sm font-medium text-white transition-colors hover:bg-[var(--color-brand-primary-active)] disabled:opacity-50 shrink-0"
 							>
-								{isSaving ? 'Menyandikan...' : 'Simpan & Enkripsi'}
+								{isSaving
+									? vaultState.lang === 'ID'
+										? 'Menyandikan...'
+										: 'Encrypting...'
+									: vaultState.lang === 'ID'
+										? 'Simpan & Enkripsi'
+										: 'Save & Encrypt'}
 							</button>
 						</div>
 					</div>
@@ -287,12 +307,16 @@
 					<textarea
 						bind:value={editorContent}
 						class="flex-grow w-full rounded-lg bg-[var(--color-brand-surface-dark)] p-4 md:p-6 font-mono text-sm text-[var(--color-brand-on-dark)] shadow-inner outline-none overflow-y-auto resize-none focus:ring-1 focus:ring-[var(--color-brand-primary)]"
-						placeholder="Tulis rahasia di sini..."></textarea>
+						placeholder={vaultState.lang === 'ID'
+							? 'Tulis rahasia di sini...'
+							: 'Write secrets here...'}></textarea>
 				{:else}
 					<div
 						class="flex h-full items-center justify-center text-[var(--color-brand-on-dark-soft)] text-sm"
 					>
-						Pilih item untuk mendekripsi dan melihat isi.
+						{vaultState.lang === 'ID'
+							? 'Pilih item untuk mendekripsi dan melihat isi.'
+							: 'Select an item to decrypt and view its contents.'}
 					</div>
 				{/if}
 			</div>

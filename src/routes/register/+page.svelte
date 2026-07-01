@@ -1,9 +1,10 @@
 <script lang="ts">
 	import coinVideo from '$lib/assets/Coin-Falling3.webm';
-	import logo from '$lib/assets/logo.svg';
+	import logo from '$lib/assets/favicon.svg';
 	import { deriveMasterKey } from '$lib/utils/crypto';
 	import CryptoJS from 'crypto-js';
 	import { goto } from '$app/navigation';
+	import { vaultState } from '$lib/state.svelte';
 
 	let email = $state('');
 	let masterPassword = $state('');
@@ -40,7 +41,10 @@
 		e.preventDefault();
 		errorMsg = '';
 		if (!isStrong) {
-			errorMsg = 'Mohon buat Master Password yang lebih kuat.';
+			errorMsg =
+				vaultState.lang === 'ID'
+					? 'Mohon buat Master Password yang lebih kuat.'
+					: 'Please create a stronger Master Password.';
 			return;
 		}
 
@@ -57,9 +61,16 @@
 			});
 
 			const data = await res.json();
-			if (!res.ok) throw new Error(data.error || 'Gagal mendaftar');
+			if (!res.ok)
+				throw new Error(
+					data.error || (vaultState.lang === 'ID' ? 'Gagal mendaftar' : 'Registration failed')
+				);
 
-			alert('Registrasi berhasil! Kunci utama telah diamankan. Silakan login.');
+			alert(
+				vaultState.lang === 'ID'
+					? 'Registrasi berhasil! Kunci utama telah diamankan. Silakan login.'
+					: 'Registration successful! Master key secured. Please login.'
+			);
 			goto('/login');
 		} catch (err) {
 			errorMsg = (err as Error).message;
@@ -93,7 +104,7 @@
 		>
 			<path d="m12 19-7-7 7-7" /><path d="M19 12H5" />
 		</svg>
-		Kembali ke Beranda
+		{vaultState.lang === 'ID' ? 'Kembali ke Beranda' : 'Back to Home'}
 	</a>
 
 	<div class="w-full max-w-sm md:max-w-4xl mt-12 md:mt-0">
@@ -106,10 +117,18 @@
 				<div class="p-8 md:p-12 order-2 md:order-1 flex flex-col justify-center">
 					<form onsubmit={handleRegister} class="space-y-6">
 						<div class="flex flex-col items-center gap-3 text-center mb-8">
-							<img src={logo} alt="VaultProtocol" class="h-10 w-auto mb-2" />
-							<h1 class="text-2xl font-bold text-white tracking-tight">Buat Brankas Baru</h1>
+							<img
+								src={logo}
+								alt="VaultProtocol"
+								class="h-16 w-16 mb-2 drop-shadow-[0_0_15px_rgba(204,120,92,0.3)]"
+							/>
+							<h1 class="text-2xl font-bold text-white tracking-tight">
+								{vaultState.lang === 'ID' ? 'Buat Brankas Baru' : 'Create New Vault'}
+							</h1>
 							<p class="text-[var(--color-brand-muted)] text-sm">
-								Amankan catatan Anda dengan Zero-Knowledge
+								{vaultState.lang === 'ID'
+									? 'Amankan catatan Anda dengan Zero-Knowledge'
+									: 'Secure your notes with Zero-Knowledge'}
 							</p>
 						</div>
 
@@ -125,7 +144,7 @@
 							<label
 								for="email"
 								class="block text-sm font-medium text-[var(--color-brand-muted-soft)]"
-								>Alamat Email</label
+								>{vaultState.lang === 'ID' ? 'Alamat Email' : 'Email Address'}</label
 							>
 							<input
 								type="email"
@@ -151,7 +170,9 @@
 								required
 								bind:value={masterPassword}
 								class="w-full px-4 py-3 bg-[var(--color-brand-canvas)] border border-[var(--color-brand-hairline)] rounded-xl text-white placeholder-[var(--color-brand-muted)] focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-1 focus:ring-[var(--color-brand-primary)] transition"
-								placeholder="Gunakan frasa panjang yang unik..."
+								placeholder={vaultState.lang === 'ID'
+									? 'Gunakan frasa panjang yang unik...'
+									: 'Use a unique long phrase...'}
 							/>
 
 							<!-- Strength Indicator -->
@@ -168,7 +189,11 @@
 								></div>
 							</div>
 							<div class="mt-1 flex justify-between text-xs font-medium">
-								<span class="text-[var(--color-brand-muted)]">Kunci tidak bisa di-reset.</span>
+								<span class="text-[var(--color-brand-muted)]"
+									>{vaultState.lang === 'ID'
+										? 'Kunci tidak bisa di-reset.'
+										: 'Keys cannot be reset.'}</span
+								>
 								<span
 									class="{passwordStrength < 40
 										? 'text-red-500'
@@ -177,10 +202,16 @@
 											: 'text-emerald-500'} flex items-center gap-1.5"
 								>
 									{passwordStrength < 40
-										? 'Lemah'
+										? vaultState.lang === 'ID'
+											? 'Lemah'
+											: 'Weak'
 										: passwordStrength < 80
-											? 'Sedang'
-											: 'Sangat Kuat'}
+											? vaultState.lang === 'ID'
+												? 'Sedang'
+												: 'Medium'
+											: vaultState.lang === 'ID'
+												? 'Sangat Kuat'
+												: 'Very Strong'}
 									{#if passwordStrength >= 80}
 										<svg
 											xmlns="http://www.w3.org/2000/svg"
@@ -207,14 +238,21 @@
 							disabled={isSubmitting || !isStrong}
 							class="w-full mt-2 bg-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary-active)] text-white font-medium py-3.5 rounded-xl hover:shadow-[0_0_15px_rgba(204,120,92,0.4)] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
 						>
-							{isSubmitting ? 'Memproses Kriptografi...' : 'Simpan Master Key'}
+							{#if isSubmitting}
+								{vaultState.lang === 'ID'
+									? 'Memproses Kriptografi...'
+									: 'Processing Cryptography...'}
+							{:else}
+								{vaultState.lang === 'ID' ? 'Simpan Master Key' : 'Save Master Key'}
+							{/if}
 						</button>
 
 						<p class="text-center text-sm text-[var(--color-brand-muted)] pt-4">
-							Sudah memiliki brankas? <a
+							{vaultState.lang === 'ID' ? 'Sudah memiliki brankas?' : 'Already have a vault?'}
+							<a
 								href="/login"
 								class="text-[var(--color-brand-primary)] hover:text-white font-medium hover:underline transition-colors"
-								>Masuk di sini</a
+								>{vaultState.lang === 'ID' ? 'Masuk di sini' : 'Sign in here'}</a
 							>
 						</p>
 					</form>
@@ -248,7 +286,7 @@
 						<div
 							class="px-6 py-3 rounded-full bg-black/60 backdrop-blur-sm border border-white/10 text-white/70 text-xs font-medium tracking-wide uppercase"
 						>
-							Kunci brankas untuk memulai
+							{vaultState.lang === 'ID' ? 'Kunci brankas untuk memulai' : 'Lock vault to start'}
 						</div>
 					</div>
 				</div>

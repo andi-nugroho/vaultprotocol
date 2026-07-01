@@ -4,7 +4,7 @@
 	import { vaultState } from '$lib/state.svelte';
 	import { goto } from '$app/navigation';
 	import coinVideo from '$lib/assets/Coin-Falling3.webm';
-	import logo from '$lib/assets/logo.svg';
+	import logo from '$lib/assets/favicon.svg';
 
 	let email = $state('');
 	let masterPassword = $state('');
@@ -77,10 +77,18 @@
 				<div class="p-8 md:p-12 order-2 md:order-1 flex flex-col justify-center">
 					<form onsubmit={handleLogin} class="space-y-6">
 						<div class="flex flex-col items-center gap-3 text-center mb-8">
-							<img src={logo} alt="VaultProtocol" class="h-10 w-auto mb-2" />
-							<h1 class="text-2xl font-bold text-white tracking-tight">Selamat Datang</h1>
+							<img
+								src={logo}
+								alt="VaultProtocol"
+								class="h-16 w-16 mb-2 drop-shadow-[0_0_15px_rgba(204,120,92,0.3)]"
+							/>
+							<h1 class="text-2xl font-bold text-white tracking-tight">
+								{vaultState.lang === 'ID' ? 'Selamat Datang' : 'Welcome Back'}
+							</h1>
 							<p class="text-[var(--color-brand-muted)] text-sm">
-								Masuk untuk mendekripsi brankas Anda
+								{vaultState.lang === 'ID'
+									? 'Masuk untuk mendekripsi brankas Anda'
+									: 'Sign in to decrypt your vault'}
 							</p>
 						</div>
 
@@ -96,7 +104,7 @@
 							<label
 								for="email"
 								class="block text-sm font-medium text-[var(--color-brand-muted-soft)]"
-								>Alamat Email</label
+								>{vaultState.lang === 'ID' ? 'Alamat Email' : 'Email Address'}</label
 							>
 							<input
 								type="email"
@@ -116,7 +124,9 @@
 									>Master Password</label
 								>
 								<span class="text-xs text-[var(--color-brand-muted)]"
-									>Kunci tidak bisa di-reset</span
+									>{vaultState.lang === 'ID'
+										? 'Kunci tidak bisa di-reset'
+										: 'Keys cannot be reset'}</span
 								>
 							</div>
 							<input
@@ -134,14 +144,19 @@
 							disabled={isSubmitting}
 							class="w-full mt-2 bg-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary-active)] text-white font-medium py-3.5 rounded-xl hover:shadow-[0_0_15px_rgba(204,120,92,0.4)] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
 						>
-							{isSubmitting ? 'Mendekripsi Kunci...' : 'Masuk ke Brankas'}
+							{#if isSubmitting}
+								{vaultState.lang === 'ID' ? 'Mendekripsi Kunci...' : 'Decrypting Key...'}
+							{:else}
+								{vaultState.lang === 'ID' ? 'Masuk ke Brankas' : 'Enter Vault'}
+							{/if}
 						</button>
 
 						<p class="text-center text-sm text-[var(--color-brand-muted)] pt-4">
-							Belum memiliki brankas? <a
+							{vaultState.lang === 'ID' ? 'Belum memiliki brankas?' : "Don't have a vault yet?"}
+							<a
 								href="/register"
 								class="text-[var(--color-brand-primary)] hover:text-white font-medium hover:underline transition-colors"
-								>Daftar sekarang</a
+								>{vaultState.lang === 'ID' ? 'Daftar sekarang' : 'Register now'}</a
 							>
 						</p>
 					</form>

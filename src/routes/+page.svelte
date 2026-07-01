@@ -3,17 +3,26 @@
 	import coinVideo from '$lib/assets/Coin-Falling3.webm';
 	import andiImg from '$lib/assets/andi.jpeg';
 	import tquilaImg from '$lib/assets/tquilaevm.jpeg';
+	import dollarVideo from '$lib/assets/Dollar-Sign2.mp4';
+	import vsolVideo from '$lib/assets/Vsol-Coin-Animation2.mp4';
 	import { onMount } from 'svelte';
+	import { fade } from 'svelte/transition';
 	import { gsap } from 'gsap';
-	import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+	import { vaultState } from '$lib/state.svelte';
 
 	let activeFaq = $state<number | null>(null);
+	let activeAboutCard = $state(0);
 
 	function toggleFaq(index: number) {
 		activeFaq = activeFaq === index ? null : index;
 	}
 
-	onMount(() => {
+	function scrollToCard(index: number) {
+		activeAboutCard = index;
+	}
+
+	onMount(async () => {
+		const { ScrollTrigger } = await import('gsap/dist/ScrollTrigger');
 		gsap.registerPlugin(ScrollTrigger);
 
 		// Animate Main Headings
@@ -68,23 +77,38 @@
 		});
 	});
 
-	const faqs = [
+	let faqs = $derived([
 		{
-			question: 'Apakah Anda (pihak developer) bisa melihat kata sandi saya?',
+			question:
+				vaultState.lang === 'ID'
+					? 'Apakah Anda (pihak developer) bisa melihat kata sandi saya?'
+					: 'Can you (the developers) see my password?',
 			answer:
-				'Tidak sama sekali. Berkat arsitektur Zero-Knowledge, kata sandi (Master Password) Anda tidak pernah meninggalkan peramban (browser) Anda. Kami tidak menyimpan kata sandi di server, melainkan hanya hash untuk otentikasi.'
+				vaultState.lang === 'ID'
+					? 'Tidak sama sekali. Berkat arsitektur Zero-Knowledge, kata sandi (Master Password) Anda tidak pernah meninggalkan peramban (browser) Anda. Kami tidak menyimpan kata sandi di server, melainkan hanya hash untuk otentikasi.'
+					: 'Not at all. Thanks to the Zero-Knowledge architecture, your Master Password never leaves your browser. We do not store passwords on the server, only a hash for authentication.'
 		},
 		{
-			question: 'Bagaimana jika saya lupa kata sandi saya?',
+			question:
+				vaultState.lang === 'ID'
+					? 'Bagaimana jika saya lupa kata sandi saya?'
+					: 'What if I forget my password?',
 			answer:
-				'Karena kami tidak menyimpan kata sandi asli Anda, tidak ada fitur "Lupa Sandi". Jika Anda melupakannya, Anda akan kehilangan akses ke data Anda selamanya. Pastikan untuk mengingatnya dengan baik!'
+				vaultState.lang === 'ID'
+					? 'Karena kami tidak menyimpan kata sandi asli Anda, tidak ada fitur "Lupa Sandi". Jika Anda melupakannya, Anda akan kehilangan akses ke data Anda selamanya. Pastikan untuk mengingatnya dengan baik!'
+					: 'Since we do not store your original password, there is no "Forgot Password" feature. If you forget it, you will lose access to your data forever. Make sure to remember it well!'
 		},
 		{
-			question: 'Bagaimana cara kerja enkripsi di VaultProtocol?',
+			question:
+				vaultState.lang === 'ID'
+					? 'Bagaimana cara kerja enkripsi di VaultProtocol?'
+					: 'How does encryption work in VaultProtocol?',
 			answer:
-				'Data Anda dienkripsi secara lokal di peramban menggunakan AES-256-CBC sebelum dikirim ke server. Kunci enkripsinya diturunkan dari Master Password Anda menggunakan algoritma PBKDF2 dengan 100.000 iterasi.'
+				vaultState.lang === 'ID'
+					? 'Data Anda dienkripsi secara lokal di peramban menggunakan AES-256-CBC sebelum dikirim ke server. Kunci enkripsinya diturunkan dari Master Password Anda menggunakan algoritma PBKDF2 dengan 100.000 iterasi.'
+					: 'Your data is encrypted locally in the browser using AES-256-CBC before being sent to the server. The encryption key is derived from your Master Password using the PBKDF2 algorithm with 100,000 iterations.'
 		}
-	];
+	]);
 
 	const contributors = [
 		{ name: '@andidelouise', image: andiImg, link: '/contributors/andidelouise' },
@@ -100,14 +124,25 @@
 			<h1
 				class="gsap-reveal font-display text-5xl leading-[1.05] tracking-tight text-[var(--color-brand-ink)] md:text-6xl lg:text-[64px]"
 			>
-				Brankas digital Anda,<br /> dikunci dengan pasti.
+				{#if vaultState.lang === 'ID'}
+					Brankas digital Anda,<br /> dikunci dengan pasti.
+				{:else}
+					Your digital vault,<br /> securely locked.
+				{/if}
 			</h1>
 
 			<p class="gsap-reveal-delay max-w-xl text-lg leading-relaxed text-[var(--color-brand-body)]">
-				VaultProtocol adalah platform manajemen kata sandi dan catatan rahasia berarsitektur
-				<span class="italic font-medium text-[var(--color-brand-ink)]">Zero-Knowledge</span>. Data
-				Anda dienkripsi secara eksklusif di peramban Anda sebelum melintasi jaringan. Kami tidak
-				bisa membaca rahasia Anda, begitu pula peretas.
+				{#if vaultState.lang === 'ID'}
+					VaultProtocol adalah platform manajemen kata sandi dan catatan rahasia berarsitektur
+					<span class="italic font-medium text-[var(--color-brand-ink)]">Zero-Knowledge</span>. Data
+					Anda dienkripsi secara eksklusif di peramban Anda sebelum melintasi jaringan. Kami tidak
+					bisa membaca rahasia Anda, begitu pula peretas.
+				{:else}
+					VaultProtocol is a password and secret notes management platform with a
+					<span class="italic font-medium text-[var(--color-brand-ink)]">Zero-Knowledge</span> architecture.
+					Your data is exclusively encrypted in your browser before traversing the network. We cannot
+					read your secrets, and neither can hackers.
+				{/if}
 			</p>
 
 			<div class="gsap-reveal-delay flex flex-wrap items-center gap-4">
@@ -115,13 +150,13 @@
 					href="/register"
 					class="flex h-12 items-center justify-center rounded-md bg-[var(--color-brand-primary)] px-6 text-base font-medium text-[var(--color-brand-on-primary)] transition-colors hover:bg-[var(--color-brand-primary-active)]"
 				>
-					Mulai Menabung Data
+					{vaultState.lang === 'ID' ? 'Mulai Menabung Data' : 'Start Saving Data'}
 				</a>
 				<a
 					href="https://docs.vaultprotocol.web.id"
 					class="flex h-12 items-center justify-center rounded-md border border-[var(--color-brand-hairline)] bg-transparent px-6 text-base font-medium text-[var(--color-brand-ink)] transition-colors hover:bg-[var(--color-brand-surface-card)]"
 				>
-					Pelajari Kriptografi Kami
+					{vaultState.lang === 'ID' ? 'Pelajari Kriptografi Kami' : 'Learn Our Cryptography'}
 				</a>
 			</div>
 		</div>
@@ -159,7 +194,7 @@
 					</div>
 					<div>
 						<p class="font-sans text-sm font-semibold text-[var(--color-brand-ink)]">
-							Enkripsi Klien Aktif
+							{vaultState.lang === 'ID' ? 'Enkripsi Klien Aktif' : 'Active Client Encryption'}
 						</p>
 						<p class="font-sans text-xs text-[var(--color-brand-muted)]">AES-256 Zero-Knowledge</p>
 					</div>
@@ -181,9 +216,15 @@
 				<p
 					class="gsap-reveal-delay text-lg text-[var(--color-brand-muted)] max-w-lg leading-relaxed md:ml-auto"
 				>
-					Pendekatan absolut terhadap privasi digital. Bangun infrastruktur catatan harian dan kata
-					sandi Anda dengan keyakinan penuh, mengetahui bahwa rahasia Anda dilindungi oleh enkripsi
-					lokal dan kepastian matematis.
+					{#if vaultState.lang === 'ID'}
+						Pendekatan absolut terhadap privasi digital. Bangun infrastruktur catatan harian dan
+						kata sandi Anda dengan keyakinan penuh, mengetahui bahwa rahasia Anda dilindungi oleh
+						enkripsi lokal dan kepastian matematis.
+					{:else}
+						An absolute approach to digital privacy. Build your diary and password infrastructure
+						with full confidence, knowing that your secrets are protected by local encryption and
+						mathematical certainty.
+					{/if}
 				</p>
 			</div>
 		</div>
@@ -215,11 +256,12 @@
 					>
 				</div>
 				<h3 class="font-display text-2xl font-semibold text-[var(--color-brand-ink)]">
-					Kriptografi Klien
+					{vaultState.lang === 'ID' ? 'Kriptografi Klien' : 'Client Cryptography'}
 				</h3>
 				<p class="text-sm text-[var(--color-brand-body)] leading-relaxed">
-					Proses enkripsi AES-256-CBC dieksekusi seutuhnya di dalam peramban Anda sebelum melintasi
-					jaringan.
+					{vaultState.lang === 'ID'
+						? 'Proses enkripsi AES-256-CBC dieksekusi seutuhnya di dalam peramban Anda sebelum melintasi jaringan.'
+						: 'The AES-256-CBC encryption process is executed entirely inside your browser before traversing the network.'}
 				</p>
 				<a
 					href="https://docs.vaultprotocol.web.id"
@@ -252,11 +294,12 @@
 					>
 				</div>
 				<h3 class="font-display text-2xl font-semibold text-[var(--color-brand-ink)]">
-					RAM Ephemeral
+					{vaultState.lang === 'ID' ? 'RAM Ephemeral' : 'Ephemeral RAM'}
 				</h3>
 				<p class="text-sm text-[var(--color-brand-body)] leading-relaxed">
-					Kunci Utama (Master Key) tidak pernah disimpan persisten. Hanya ada sementara di memori
-					RAM.
+					{vaultState.lang === 'ID'
+						? 'Kunci Utama (Master Key) tidak pernah disimpan persisten. Hanya ada sementara di memori RAM.'
+						: 'The Master Key is never stored persistently. It only exists temporarily in RAM memory.'}
 				</p>
 				<a
 					href="https://docs.vaultprotocol.web.id"
@@ -289,11 +332,12 @@
 					>
 				</div>
 				<h3 class="font-display text-2xl font-semibold text-[var(--color-brand-ink)]">
-					Tanpa Jejak
+					{vaultState.lang === 'ID' ? 'Tanpa Jejak' : 'Traceless'}
 				</h3>
 				<p class="text-sm text-[var(--color-brand-body)] leading-relaxed">
-					Server kami murni hanya menyimpan noise acak (Ciphertext). Data asli Anda tidak pernah
-					kami ketahui.
+					{vaultState.lang === 'ID'
+						? 'Server kami murni hanya menyimpan noise acak (Ciphertext). Data asli Anda tidak pernah kami ketahui.'
+						: 'Our servers purely store random noise (Ciphertext). Your original data is never known to us.'}
 				</p>
 				<a
 					href="https://docs.vaultprotocol.web.id"
@@ -329,8 +373,9 @@
 					Serverless Tier
 				</h3>
 				<p class="text-sm text-[var(--color-brand-body)] leading-relaxed">
-					Didukung oleh Neon DB PostgreSQL yang memberikan latensi rendah dan reliabilitas tingkat
-					enterprise.
+					{vaultState.lang === 'ID'
+						? 'Didukung oleh Neon DB PostgreSQL yang memberikan latensi rendah dan reliabilitas tingkat enterprise.'
+						: 'Powered by Neon DB PostgreSQL providing low latency and enterprise-grade reliability.'}
 				</p>
 				<a
 					href="https://docs.vaultprotocol.web.id"
@@ -339,6 +384,108 @@
 					Explore Protocol &rarr;
 				</a>
 			</div>
+		</div>
+	</section>
+
+	<!-- About Us Section -->
+	<section id="about" class="pt-12">
+		<div class="mb-12">
+			<h2 class="gsap-reveal text-5xl md:text-6xl font-display font-medium text-[var(--color-brand-ink)] leading-tight">
+				About <span class="text-[var(--color-brand-primary)]">Us</span>
+			</h2>
+			<p class="gsap-reveal-delay mt-6 text-lg text-[var(--color-brand-muted)] max-w-2xl leading-relaxed">
+				{vaultState.lang === 'ID'
+					? 'Pelajari lebih lanjut tentang misi dan visi kami di balik pembuatan VaultProtocol.'
+					: 'Learn more about our mission and vision behind the creation of VaultProtocol.'}
+			</p>
+		</div>
+
+		<!-- Peek Carousel Container -->
+		<div class="relative w-full overflow-hidden">
+			<!-- Track -->
+			<div class="flex items-center justify-center gap-4 transition-all duration-500 ease-in-out">
+				{#each [
+					{
+						step: "Step 1",
+						title_en: "Who We Are",
+						title_id: "Siapa Kami",
+						desc_en: "We are a highly dedicated team of security researchers and blockchain developers.",
+						desc_id: "Kami adalah tim peneliti keamanan dan developer blockchain yang berdedikasi tinggi.",
+						video: dollarVideo
+					},
+					{
+						step: "Step 2",
+						title_en: "Our Mission",
+						title_id: "Misi Kami",
+						desc_en: "To democratize absolute privacy for everyone through Zero-Knowledge architecture.",
+						desc_id: "Mendemokratisasikan privasi absolut untuk semua orang melalui arsitektur Zero-Knowledge.",
+						video: vsolVideo
+					},
+					{
+						step: "Step 3",
+						title_en: "Our Vision",
+						title_id: "Visi Kami",
+						desc_en: "Building a future where data ownership is truly yours and immutable.",
+						desc_id: "Membangun masa depan di mana kepemilikan data benar-benar milik Anda dan tak dapat diubah.",
+						video: vsolVideo
+					}
+				] as card, idx}
+					{@const offset = idx - activeAboutCard}
+					{@const isActive = offset === 0}
+					{@const isPrev = offset === -1}
+					{@const isNext = offset === 1}
+					{#if Math.abs(offset) <= 1}
+						<!-- Card visible: active center, prev/next peeking -->
+						<div
+							onclick={() => !isActive && scrollToCard(idx)}
+							style="
+								flex-shrink: 0;
+								width: {isActive ? 'min(780px, 90vw)' : 'min(220px, 22vw)'};
+								transform: {isPrev ? 'translateX(30px)' : isNext ? 'translateX(-30px)' : 'translateX(0)'};
+								opacity: {isActive ? '1' : '0.4'};
+								filter: {isActive ? 'none' : 'blur(2px)'};
+								transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+								cursor: {isActive ? 'default' : 'pointer'};
+							"
+							class="bg-[#141414] rounded-[20px] flex overflow-hidden"
+						>
+							{#if isActive}
+								<!-- Active full card -->
+								<div class="flex flex-col md:flex-row w-full p-4 gap-4 items-center">
+									<div class="w-full pl-0 md:pl-4 mb-8 md:mb-0 flex flex-col justify-center flex-1 space-y-4">
+										<p class="text-base text-[var(--color-brand-primary)]">{card.step}</p>
+										<h2 class="text-white text-2xl md:text-[36px] font-medium">{vaultState.lang === 'ID' ? card.title_id : card.title_en}</h2>
+										<p class="text-base md:text-[22px] text-[var(--color-brand-muted)] leading-relaxed">{vaultState.lang === 'ID' ? card.desc_id : card.desc_en}</p>
+									</div>
+									<div class="w-full md:w-auto flex justify-center md:justify-end flex-1">
+										<div class="bg-[#0e0e0e] border border-white/[8%] rounded-xl overflow-hidden w-full max-w-[280px] md:max-w-[320px] aspect-square">
+											<video src={card.video} preload="auto" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+										</div>
+									</div>
+								</div>
+							{:else}
+								<!-- Peeking side card - show only the video -->
+								<div class="w-full h-full min-h-[200px] md:min-h-[280px] p-2">
+									<div class="bg-[#0e0e0e] border border-white/[8%] rounded-xl overflow-hidden w-full h-full">
+										<video src={card.video} preload="auto" autoplay loop muted playsinline class="w-full h-full object-cover grayscale"></video>
+									</div>
+								</div>
+							{/if}
+						</div>
+					{/if}
+				{/each}
+			</div>
+		</div>
+
+		<!-- Pagination Dots -->
+		<div class="flex items-center justify-center gap-3 mt-8">
+			{#each [0, 1, 2] as dotIndex}
+				<button 
+					aria-label="Slide {dotIndex + 1}"
+					onclick={() => scrollToCard(dotIndex)}
+					class="rounded-full transition-all duration-300 {activeAboutCard === dotIndex ? 'bg-white w-6 h-2.5' : 'bg-white/30 w-2.5 h-2.5 hover:bg-white/50'}"
+				></button>
+			{/each}
 		</div>
 	</section>
 
@@ -355,17 +502,35 @@
 						>VaultProtocol?</span
 					>
 				</h2>
-				<p class="gsap-reveal-delay text-[var(--color-brand-muted)] text-lg leading-relaxed">
-					VaultProtocol adalah perwujudan dari keamanan absolut. Platform kami dirancang secara
-					khusus untuk memastikan bahwa data Anda tidak pernah dapat diakses oleh pihak ketiga,
-					bahkan oleh kami sendiri.
-				</p>
-				<p class="gsap-reveal-delay text-[var(--color-brand-muted-soft)] text-base leading-relaxed">
-					Berbeda dengan layanan cloud konvensional yang memegang kunci dekripsi Anda, kami
-					memindahkan seluruh beban kriptografi ke perangkat klien. Kunci Master Anda (berupa
-					derivasi PBKDF2) hanya berada sementara di RAM peramban, dan teks asli langsung berubah
-					menjadi Ciphertext Base64 sebelum mengalir melewati jaringan internet.
-				</p>
+				{#if vaultState.lang === 'ID'}
+					<p class="gsap-reveal-delay text-[var(--color-brand-muted)] text-lg leading-relaxed">
+						VaultProtocol adalah perwujudan dari keamanan absolut. Platform kami dirancang secara
+						khusus untuk memastikan bahwa data Anda tidak pernah dapat diakses oleh pihak ketiga,
+						bahkan oleh kami sendiri.
+					</p>
+					<p
+						class="gsap-reveal-delay text-[var(--color-brand-muted-soft)] text-base leading-relaxed"
+					>
+						Berbeda dengan layanan cloud konvensional yang memegang kunci dekripsi Anda, kami
+						memindahkan seluruh beban kriptografi ke perangkat klien. Kunci Master Anda (berupa
+						derivasi PBKDF2) hanya berada sementara di RAM peramban, dan teks asli langsung berubah
+						menjadi Ciphertext Base64 sebelum mengalir melewati jaringan internet.
+					</p>
+				{:else}
+					<p class="gsap-reveal-delay text-[var(--color-brand-muted)] text-lg leading-relaxed">
+						VaultProtocol is the embodiment of absolute security. Our platform is specifically
+						designed to ensure that your data can never be accessed by third parties, not even by
+						us.
+					</p>
+					<p
+						class="gsap-reveal-delay text-[var(--color-brand-muted-soft)] text-base leading-relaxed"
+					>
+						Unlike conventional cloud services that hold your decryption keys, we move the entire
+						cryptographic load to the client device. Your Master Key (as a PBKDF2 derivation) only
+						temporarily resides in the browser's RAM, and the plaintext immediately turns into
+						Base64 Ciphertext before flowing through the internet.
+					</p>
+				{/if}
 			</div>
 
 			<div
@@ -394,7 +559,9 @@
 				>
 			</h2>
 			<p class="gsap-reveal-delay text-[var(--color-brand-muted)] mt-4 max-w-2xl mx-auto">
-				Tim insinyur dan peneliti keamanan yang mewujudkan infrastruktur ini.
+				{vaultState.lang === 'ID'
+					? 'Tim insinyur dan peneliti keamanan yang mewujudkan infrastruktur ini.'
+					: 'The team of engineers and security researchers who brought this infrastructure to life.'}
 			</p>
 		</div>
 
@@ -427,7 +594,7 @@
 				<h2
 					class="gsap-reveal text-3xl md:text-4xl font-display font-medium text-[var(--color-brand-ink)]"
 				>
-					Pertanyaan Seputar Keamanan
+					{vaultState.lang === 'ID' ? 'Pertanyaan Seputar Keamanan' : 'Security Questions'}
 				</h2>
 			</div>
 

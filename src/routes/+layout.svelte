@@ -8,11 +8,17 @@
 
 	let { children } = $props();
 
-	// Halaman yang halamannya berdiri sendiri (tanpa navbar & footer landing page)
 	let isStandalonePage = $derived(
-		$page.url.pathname === '/login' ||
-			$page.url.pathname === '/register' ||
-			$page.url.pathname.startsWith('/dashboard')
+		($page.url.pathname as string) === '/login' ||
+			($page.url.pathname as string) === '/register' ||
+			($page.url.pathname as string).startsWith('/dashboard') ||
+			($page.url.pathname as string) === '/help-center' ||
+			($page.url.pathname as string) === '/status' ||
+			($page.url.pathname as string) === '/contact' ||
+			($page.url.pathname as string) === '/protocol' ||
+			($page.url.pathname as string) === '/privacy' ||
+			($page.url.pathname as string) === '/terms' ||
+			($page.url.pathname as string) === '/security'
 	);
 </script>
 
