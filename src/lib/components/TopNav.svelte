@@ -70,24 +70,92 @@
 			<nav class="hidden md:flex items-center gap-8 font-medium text-sm">
 				<a
 					href="#about"
-					class="text-[var(--color-brand-ink)] hover:text-[var(--color-brand-primary)] hover:underline decoration-2 underline-offset-8 transition-all"
-					>About</a
+					class="flex items-center gap-2 text-[var(--color-brand-ink)] hover:text-[var(--color-brand-primary)] hover:underline decoration-2 underline-offset-8 transition-all"
 				>
+					<svg
+						width="15"
+						height="15"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="opacity-60"
+						><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg
+					>
+					ABOUT
+				</a>
 				<a
 					href="#features"
-					class="text-[var(--color-brand-ink)] hover:text-[var(--color-brand-primary)] hover:underline decoration-2 underline-offset-8 transition-all"
-					>Features</a
+					class="flex items-center gap-2 text-[var(--color-brand-ink)] hover:text-[var(--color-brand-primary)] hover:underline decoration-2 underline-offset-8 transition-all"
 				>
+					<svg
+						width="15"
+						height="15"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="opacity-60"
+						><path
+							d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"
+						/></svg
+					>
+					FEATURES
+				</a>
 				<a
 					href="#architecture"
-					class="text-[var(--color-brand-ink)] hover:text-[var(--color-brand-primary)] hover:underline decoration-2 underline-offset-8 transition-all"
-					>Architecture</a
+					class="flex items-center gap-2 text-[var(--color-brand-ink)] hover:text-[var(--color-brand-primary)] hover:underline decoration-2 underline-offset-8 transition-all"
 				>
+					<svg
+						width="15"
+						height="15"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="opacity-60"
+						><path
+							d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+						/><polyline points="3.27 6.96 12 12.01 20.73 6.96" /><line
+							x1="12"
+							y1="22.08"
+							x2="12"
+							y2="12"
+						/></svg
+					>
+					ARCHITECTURE
+				</a>
 				<a
 					href="https://docs.vaultprotocol.web.id"
-					class="text-[var(--color-brand-ink)] hover:text-[var(--color-brand-primary)] hover:underline decoration-2 underline-offset-8 transition-all"
-					>Docs</a
+					class="flex items-center gap-2 text-[var(--color-brand-ink)] hover:text-[var(--color-brand-primary)] hover:underline decoration-2 underline-offset-8 transition-all"
 				>
+					<svg
+						width="15"
+						height="15"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="opacity-60"
+						><path
+							d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
+						/><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line
+							x1="16"
+							y1="17"
+							x2="8"
+							y2="17"
+						/><line x1="10" y1="9" x2="8" y2="9" /></svg
+					>
+					DOCS
+				</a>
 			</nav>
 		{/if}
 

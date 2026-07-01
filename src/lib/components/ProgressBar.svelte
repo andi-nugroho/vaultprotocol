@@ -32,7 +32,7 @@
 {#if visible}
 	<div
 		transition:fade={{ duration: 200 }}
-		class="fixed top-0 left-0 h-[3px] bg-[var(--color-brand-primary)] z-[999999] shadow-[0_0_15px_var(--color-brand-primary)] origin-left"
+		class="fixed top-0 left-0 h-[6px] bg-[var(--color-brand-primary)] z-[999999] shadow-[0_0_15px_var(--color-brand-primary)] origin-left"
 		style="width: {$progress * 100}%"
 	></div>
 {/if}
