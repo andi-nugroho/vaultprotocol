@@ -21,7 +21,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		const arrayBuffer = await file.arrayBuffer();
 		let processedBuffer: Uint8Array;
 		let filename = file.name;
-		let mimeType = 'application/octet-stream';
+		const mimeType = 'application/octet-stream';
 
 		if (action === 'encrypt') {
 			processedBuffer = await encryptBuffer(arrayBuffer, password);
@@ -29,7 +29,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		} else {
 			const uint8Array = new Uint8Array(arrayBuffer);
 			processedBuffer = await decryptBuffer(uint8Array, password);
-			
+
 			// Hapus ekstensi .enc jika ada
 			if (filename.endsWith('.enc')) {
 				filename = filename.slice(0, -4);
@@ -37,13 +37,13 @@ export const POST: RequestHandler = async ({ request }) => {
 			// Mime-type akan ditebak oleh browser dari ekstensi asli
 		}
 
-		return new Response(processedBuffer as any, {
+		return new Response(processedBuffer as BodyInit, {
 			headers: {
 				'Content-Type': mimeType,
 				'Content-Disposition': `attachment; filename="${filename}"`
 			}
 		});
-	} catch (err: any) {
-		throw error(500, err.message || 'Terjadi kesalahan saat memproses file.');
+	} catch (err: unknown) {
+		throw error(500, err instanceof Error ? err.message : 'Terjadi kesalahan saat memproses file.');
 	}
 };

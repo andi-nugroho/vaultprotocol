@@ -329,7 +329,7 @@
 						<p class="px-2 mb-2 text-[9px] font-bold uppercase tracking-widest text-white/25">
 							{vaultState.lang === 'ID' ? 'Filter Kategori' : 'Categories'}
 						</p>
-						{#each Object.entries(CATS) as [key, cat]}
+						{#each Object.entries(CATS) as [key, cat] (key)}
 							<button
 								onclick={() => {
 									activeFilter = key as Category;
@@ -343,8 +343,9 @@
 							"
 							>
 								<span class="flex items-center gap-2.5 min-w-0">
-									<span class="text-base leading-none shrink-0 flex items-center justify-center"
-										>{@html cat.icon}</span
+									<span class="text-base leading-none shrink-0 flex items-center justify-center">
+										<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+										{@html cat.icon}</span
 									>
 									<span class="truncate">{vaultState.lang === 'ID' ? cat.labelId : cat.label}</span>
 								</span>
@@ -416,7 +417,10 @@
 				<div class="flex items-center justify-between mb-6">
 					<div>
 						<h1 class="text-xl font-bold text-white flex items-center gap-2">
-							<span class="flex items-center justify-center">{@html CATS[activeFilter]?.icon}</span>
+							<span class="flex items-center justify-center">
+								<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+								{@html CATS[activeFilter]?.icon}
+							</span>
 							{vaultState.lang === 'ID' ? CATS[activeFilter]?.labelId : CATS[activeFilter]?.label}
 						</h1>
 						<p class="text-xs text-white/35 mt-0.5">
@@ -554,8 +558,9 @@
 												item.category
 											]?.bg} {CATS[item.category]?.color}"
 										>
-											<span class="flex items-center justify-center"
-												>{@html CATS[item.category]?.icon}</span
+											<span class="flex items-center justify-center">
+												<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+												{@html CATS[item.category]?.icon}</span
 											>
 											{vaultState.lang === 'ID'
 												? CATS[item.category]?.labelId

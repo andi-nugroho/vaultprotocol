@@ -129,8 +129,8 @@
 				outputText = await decryptText(inputText, effectivePassword);
 				successMsg = vaultState.lang === 'ID' ? 'Dekripsi berhasil! ✓' : 'Decryption successful! ✓';
 			}
-		} catch (e: any) {
-			errorMsg = e.message || 'Terjadi kesalahan saat memproses data.';
+		} catch (e: unknown) {
+			errorMsg = e instanceof Error ? e.message : 'Terjadi kesalahan saat memproses data.';
 			outputText = '';
 		} finally {
 			isProcessing = false;
@@ -390,7 +390,7 @@
 								{vaultState.lang === 'ID' ? 'Kategori Catatan' : 'Note Category'}
 							</span>
 							<div class="flex flex-wrap gap-2">
-								{#each Object.entries(CATEGORIES) as [key, cat]}
+								{#each Object.entries(CATEGORIES) as [key, cat] (key)}
 									<button
 										onclick={() => (selectedCategory = key as Category)}
 										class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border transition-all {selectedCategory ===
@@ -399,6 +399,7 @@
 											: 'bg-white/5 border-white/10 text-white/60 hover:border-white/30'}"
 									>
 										<span class="flex items-center justify-center opacity-80">
+											<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 											{@html cat.icon}
 										</span>
 										{vaultState.lang === 'ID' ? cat.labelId : cat.label}

@@ -21,7 +21,7 @@ async function deriveKey(password: string, salt: Uint8Array): Promise<CryptoKey>
 	return crypto.subtle.deriveKey(
 		{
 			name: 'PBKDF2',
-			salt: salt as any,
+			salt: salt as unknown as BufferSource,
 			iterations: ITERATIONS,
 			hash: DIGEST
 		},
@@ -99,9 +99,11 @@ export async function decryptText(encryptedBase64: string, password: string): Pr
 		// 5. Konversi kembali menjadi teks
 		const dec = new TextDecoder();
 		return dec.decode(decryptedBuffer);
-	} catch (error) {
+	} catch (_error) {
 		// Menangkap kegagalan dekripsi (baik karena password salah, atau ciphertext diubah / corrupt)
-		throw new Error('Dekripsi gagal! Password salah atau data telah dimanipulasi.');
+		throw new Error('Dekripsi gagal! Password salah atau data telah dimanipulasi.', {
+			cause: _error
+		});
 	}
 }
 
@@ -146,7 +148,7 @@ export async function decryptBuffer(combined: Uint8Array, password: string): Pro
 	if (combined.length < SALT_LENGTH + IV_LENGTH) {
 		throw new Error('Format data tidak valid.');
 	}
-	
+
 	const salt = combined.slice(0, SALT_LENGTH);
 	const iv = combined.slice(SALT_LENGTH, SALT_LENGTH + IV_LENGTH);
 	const ciphertext = combined.slice(SALT_LENGTH + IV_LENGTH);
@@ -159,7 +161,9 @@ export async function decryptBuffer(combined: Uint8Array, password: string): Pro
 			ciphertext
 		);
 		return new Uint8Array(decryptedBuffer);
-	} catch (error) {
-		throw new Error('Dekripsi gagal! Password salah atau data telah dimanipulasi.');
+	} catch (_error) {
+		throw new Error('Dekripsi gagal! Password salah atau data telah dimanipulasi.', {
+			cause: _error
+		});
 	}
 }
