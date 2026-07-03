@@ -13,33 +13,33 @@
 
 {#snippet langSwitcher()}
 	<div
-		class="flex items-center bg-[#F4F3EF] dark:bg-[var(--color-brand-surface-card)] p-1 rounded-full border border-black/5 dark:border-white/10 shrink-0"
+		class="flex items-center gap-1 p-[3px] rounded-full border border-[var(--color-brand-hairline)] bg-[var(--color-brand-surface-card)] shrink-0 ml-1"
 	>
 		<button
-			class="flex items-center justify-center gap-2 px-3 py-1.5 rounded-full text-sm font-bold transition-all {vaultState.lang ===
+			class="flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold font-sans transition-all {vaultState.lang ===
 			'ID'
-				? 'bg-[#2A342C] text-white shadow-sm'
-				: 'text-[#6D8390] hover:text-[#2A342C] dark:text-[var(--color-brand-muted)] dark:hover:text-white'}"
+				? 'bg-white/10 text-[var(--color-brand-ink)]'
+				: 'text-[var(--color-brand-muted)] hover:text-[var(--color-brand-ink)] bg-transparent'}"
 			onclick={() => (vaultState.lang = 'ID')}
 		>
 			<img
 				src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/flags/4x3/id.svg"
 				alt="ID"
-				class="h-3.5 w-auto rounded-[2px]"
+				class="h-[12px] w-auto rounded-[2px]"
 			/>
 			ID
 		</button>
 		<button
-			class="flex items-center justify-center gap-2 px-3 py-1.5 rounded-full text-sm font-bold transition-all {vaultState.lang ===
+			class="flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold font-sans transition-all {vaultState.lang ===
 			'EN'
-				? 'bg-[#2A342C] text-white shadow-sm'
-				: 'text-[#6D8390] hover:text-[#2A342C] dark:text-[var(--color-brand-muted)] dark:hover:text-white'}"
+				? 'bg-white/10 text-[var(--color-brand-ink)]'
+				: 'text-[var(--color-brand-muted)] hover:text-[var(--color-brand-ink)] bg-transparent'}"
 			onclick={() => (vaultState.lang = 'EN')}
 		>
 			<img
 				src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/flags/4x3/us.svg"
 				alt="EN"
-				class="h-3.5 w-auto rounded-[2px]"
+				class="h-[12px] w-auto rounded-[2px]"
 			/>
 			EN
 		</button>
@@ -324,7 +324,6 @@
 					><path d="M7 17L17 7" /><path d="M7 7h10v10" /></svg
 				></a
 			>
-
 		{/if}
 
 		<div class="h-px w-24 bg-[var(--color-brand-hairline)] my-2"></div>

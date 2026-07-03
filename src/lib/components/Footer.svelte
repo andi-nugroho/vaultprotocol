@@ -1,11 +1,32 @@
 <script lang="ts">
 	import logo from '$lib/assets/logo.svg';
 	import { vaultState } from '$lib/state.svelte';
+
+	let cursorX = $state(-200);
+	let cursorY = $state(-200);
+	let showGlow = $state(false);
+
+	function handleMouseMove(e: MouseEvent) {
+		const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+		cursorX = e.clientX - rect.left;
+		cursorY = e.clientY - rect.top;
+	}
 </script>
 
 <footer
 	class="relative overflow-hidden bg-[var(--color-brand-surface-dark)] px-6 pt-24 pb-8 text-[var(--color-brand-on-dark-soft)] lg:px-12 border-t border-[var(--color-brand-hairline)]"
+	onmousemove={handleMouseMove}
+	onmouseenter={() => (showGlow = true)}
+	onmouseleave={() => (showGlow = false)}
 >
+	<!-- Cursor Glow Orb -->
+	<div
+		class="pointer-events-none absolute z-0 h-[500px] w-[500px] rounded-full blur-[100px] transition-opacity duration-300 ease-out {showGlow
+			? 'opacity-20'
+			: 'opacity-0'}"
+		style="background: radial-gradient(circle, #cc785c 0%, #b8664c 40%, transparent 70%); transform: translate({cursorX -
+			250}px, {cursorY - 250}px);"
+	></div>
 	<!-- Giant Watermark Background -->
 	<div
 		class="pointer-events-none absolute bottom-0 left-0 right-0 flex justify-center select-none overflow-hidden h-32 md:h-48 items-end pb-8"
@@ -93,7 +114,7 @@
 				<div class="space-y-6">
 					<h3 class="font-bold tracking-widest uppercase text-white text-xs">System</h3>
 					<ul class="space-y-4">
-						{#each [{ label: 'Features', href: '/#features' }, { label: 'Architecture', href: '/#architecture' }, { label: 'Security', href: '/security' }, { label: 'API Docs', href: 'https://docs.vaultprotocol.web.id' }] as link (link.label)}
+						{#each [{ label: 'Features', href: '/#features' }, { label: 'Architecture', href: '/#architecture' }, { label: 'Security', href: '/security' }, { label: 'Docs', href: 'https://docs.vaultprotocol.web.id' }] as link (link.label)}
 							<li>
 								<a
 									href={link.href}

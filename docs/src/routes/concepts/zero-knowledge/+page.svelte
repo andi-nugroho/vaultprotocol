@@ -1,83 +1,155 @@
+<script lang="ts">
+	import { docsState } from '$lib/state.svelte';
+</script>
+
 <svelte:head>
-	<title>Zero-Knowledge Architecture – VaultProtocol Docs</title>
+	<title>{docsState.lang === 'ID' ? 'Arsitektur Zero-Knowledge' : 'Zero-Knowledge Architecture'} – VaultProtocol Docs</title>
 </svelte:head>
 
-<h1>Zero-Knowledge Architecture</h1>
+<h1>{docsState.lang === 'ID' ? 'Arsitektur Zero-Knowledge' : 'Zero-Knowledge Architecture'}</h1>
 <p>
-	VaultProtocol is built on a strict Zero-Knowledge model. This page explains what that means, how it
-	works, and the security guarantees it provides.
+	{#if docsState.lang === 'ID'}
+		VaultProtocol dibangun di atas model Zero-Knowledge yang ketat. Halaman ini menjelaskan apa artinya, bagaimana cara kerjanya, dan jaminan keamanan yang diberikannya.
+	{:else}
+		VaultProtocol is built on a strict Zero-Knowledge model. This page explains what that means, how it
+		works, and the security guarantees it provides.
+	{/if}
 </p>
 
 <hr />
 
-<h2>What is Zero-Knowledge?</h2>
+<h2>{docsState.lang === 'ID' ? 'Apa itu Zero-Knowledge?' : 'What is Zero-Knowledge?'}</h2>
 <p>
-	In a Zero-Knowledge system, the server can verify that a user has access rights without ever learning
-	the contents of the data. In practice, this means:
+	{#if docsState.lang === 'ID'}
+		Dalam sistem Zero-Knowledge, server dapat memverifikasi bahwa pengguna memiliki hak akses tanpa pernah mempelajari isi data. Dalam praktiknya, ini berarti:
+	{:else}
+		In a Zero-Knowledge system, the server can verify that a user has access rights without ever learning
+		the contents of the data. In practice, this means:
+	{/if}
 </p>
 <ul>
-	<li>Your Master Password is <strong>never transmitted</strong> to the server</li>
-	<li>All data is <strong>encrypted before it leaves your device</strong></li>
-	<li>The server stores only opaque <strong>ciphertext blobs</strong></li>
-	<li>Even a full database breach exposes <strong>no readable data</strong></li>
+	<li>
+		{#if docsState.lang === 'ID'}
+			Master Password Anda <strong>tidak pernah dikirimkan</strong> ke server
+		{:else}
+			Your Master Password is <strong>never transmitted</strong> to the server
+		{/if}
+	</li>
+	<li>
+		{#if docsState.lang === 'ID'}
+			Semua data <strong>dienkripsi sebelum meninggalkan perangkat Anda</strong> (tersimpan murni di perangkat)
+		{:else}
+			All data is <strong>encrypted before it leaves your device</strong> (stored purely on-device)
+		{/if}
+	</li>
+	<li>
+		{#if docsState.lang === 'ID'}
+			Penyimpanan lokal hanya menyimpan <strong>gumpalan ciphertext</strong> yang buram
+		{:else}
+			Local storage holds only opaque <strong>ciphertext blobs</strong>
+		{/if}
+	</li>
+	<li>
+		{#if docsState.lang === 'ID'}
+			Bahkan jika data diekspor, tidak ada <strong>data yang dapat dibaca</strong> tanpa Master Password
+		{:else}
+			Even if data is exported, it exposes <strong>no readable data</strong> without the Master Password
+		{/if}
+	</li>
 </ul>
 
-<h2>The Encryption Flow</h2>
+<h2>{docsState.lang === 'ID' ? 'Alur Enkripsi' : 'The Encryption Flow'}</h2>
 
 <div class="flow">
 	<div class="flow-step">
 		<div class="step-num">1</div>
 		<div>
-			<p class="step-title">Key Derivation</p>
-			<p class="step-desc">Your Master Password is run through <code>PBKDF2-SHA256</code> with a unique cryptographic salt. The output is a 256-bit symmetric encryption key that exists only in RAM.</p>
+			<p class="step-title">{docsState.lang === 'ID' ? 'Turunan Kunci' : 'Key Derivation'}</p>
+			<p class="step-desc">
+				{#if docsState.lang === 'ID'}
+					Master Password Anda diproses melalui <code>PBKDF2-SHA256</code> dengan <strong>100.000 iterasi</strong> dan salt kriptografi yang unik. Outputnya adalah kunci enkripsi simetris 256-bit yang hanya ada di RAM. Ini secara masif memperlambat serangan brute-force.
+				{:else}
+					Your Master Password is run through <code>PBKDF2-SHA256</code> with <strong>100,000 iterations</strong> and a unique cryptographic salt. The output is a 256-bit symmetric encryption key that exists only in RAM. This massively slows down any brute-force attacks.
+				{/if}
+			</p>
 		</div>
 	</div>
 	<div class="flow-arrow">↓</div>
 	<div class="flow-step">
 		<div class="step-num">2</div>
 		<div>
-			<p class="step-title">Client-Side Encryption</p>
-			<p class="step-desc">Your plaintext data is encrypted using <code>AES-GCM 256-bit</code> with a randomly generated 96-bit IV. The output includes a 128-bit authentication tag for integrity verification.</p>
+			<p class="step-title">{docsState.lang === 'ID' ? 'Enkripsi Klien' : 'Client-Side Encryption'}</p>
+			<p class="step-desc">
+				{#if docsState.lang === 'ID'}
+					Data teks biasa Anda dienkripsi menggunakan <code>AES-GCM 256-bit</code> dengan IV 96-bit yang dihasilkan secara acak. Outputnya mencakup tag otentikasi 128-bit untuk verifikasi integritas.
+				{:else}
+					Your plaintext data is encrypted using <code>AES-GCM 256-bit</code> with a randomly generated 96-bit IV. The output includes a 128-bit authentication tag for integrity verification.
+				{/if}
+			</p>
 		</div>
 	</div>
 	<div class="flow-arrow">↓</div>
 	<div class="flow-step">
 		<div class="step-num">3</div>
 		<div>
-			<p class="step-title">Secure Transmission</p>
-			<p class="step-desc">Only the <code>ciphertext</code>, <code>iv</code>, and authentication <code>tag</code> are sent to the server over HTTPS. No plaintext, no key.</p>
-		</div>
-	</div>
-	<div class="flow-arrow">↓</div>
-	<div class="flow-step">
-		<div class="step-num">4</div>
-		<div>
-			<p class="step-title">Server Storage</p>
-			<p class="step-desc">The server blindly stores the encrypted blob. It has no capability to decrypt or interpret the content at any point.</p>
+			<p class="step-title">{docsState.lang === 'ID' ? 'Penyimpanan Aman' : 'Secure Storage'}</p>
+			<p class="step-desc">
+				{#if docsState.lang === 'ID'}
+					Hanya <code>ciphertext</code>, <code>iv</code>, dan <code>tag</code> otentikasi yang disimpan di <code>localStorage</code> browser. Tidak ada teks biasa, tidak ada kunci.
+				{:else}
+					Only the <code>ciphertext</code>, <code>iv</code>, and authentication <code>tag</code> are stored in the browser's <code>localStorage</code>. No plaintext, no key.
+				{/if}
+			</p>
 		</div>
 	</div>
 </div>
 
-<h2>Security Guarantees</h2>
+<h2>{docsState.lang === 'ID' ? 'Jaminan Keamanan' : 'Security Guarantees'}</h2>
 <table>
-	<thead><tr><th>Threat</th><th>Protection</th></tr></thead>
+	<thead>
+		<tr>
+			<th>{docsState.lang === 'ID' ? 'Ancaman' : 'Threat'}</th>
+			<th>{docsState.lang === 'ID' ? 'Perlindungan' : 'Protection'}</th>
+		</tr>
+	</thead>
 	<tbody>
-		<tr><td>Database breach</td><td>All data is encrypted; only ciphertext is exposed</td></tr>
-		<tr><td>Man-in-the-middle</td><td>HTTPS transport + GCM authentication tag</td></tr>
-		<tr><td>Server compromise</td><td>Server never holds decryption keys</td></tr>
-		<tr><td>Memory dump</td><td>Keys are ephemeral RAM only, cleared on session end</td></tr>
-		<tr><td>Weak passwords</td><td>PBKDF2 with high iteration count slows brute force</td></tr>
+		<tr>
+			<td>{docsState.lang === 'ID' ? 'Kebocoran Ekspor' : 'Export Leakage'}</td>
+			<td>{docsState.lang === 'ID' ? 'Semua data dienkripsi; hanya ciphertext yang terekspos' : 'All data is encrypted; only ciphertext is exposed'}</td>
+		</tr>
+		<tr>
+			<td>{docsState.lang === 'ID' ? 'Manipulasi Data' : 'Data Tampering'}</td>
+			<td>{docsState.lang === 'ID' ? 'Ditolak secara otomatis oleh tag otentikasi GCM' : 'Automatically rejected by GCM authentication tag'}</td>
+		</tr>
+		<tr>
+			<td>{docsState.lang === 'ID' ? 'Dump Memori' : 'Memory Dump'}</td>
+			<td>{docsState.lang === 'ID' ? 'Kunci hanya ada di RAM sementara, dihapus saat sesi berakhir' : 'Keys are ephemeral RAM only, cleared on session end'}</td>
+		</tr>
+		<tr>
+			<td>{docsState.lang === 'ID' ? 'Kata Sandi Lemah' : 'Weak Passwords'}</td>
+			<td>{docsState.lang === 'ID' ? 'PBKDF2 dengan 100.000 iterasi memperlambat brute force' : 'PBKDF2 with 100,000 iterations slows brute force'}</td>
+		</tr>
+		<tr>
+			<td>{docsState.lang === 'ID' ? 'Kebocoran Brankas Lokal' : 'Local Vault Leakage'}</td>
+			<td>{docsState.lang === 'ID' ? 'Local Storage diisolasi via Namespace Master Password SHA-256' : 'Local Storage isolated via SHA-256 Master Password Namespace'}</td>
+		</tr>
 	</tbody>
 </table>
 
 <div class="callout callout-info">
 	<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-	<span>The tradeoff of Zero-Knowledge is that <strong>password recovery is impossible</strong>. If you lose your Master Password, your data is permanently inaccessible – by design.</span>
+	<span>
+		{#if docsState.lang === 'ID'}
+			Kelemahan dari Zero-Knowledge adalah <strong>pemulihan kata sandi tidak mungkin dilakukan</strong>. Jika Anda kehilangan Master Password, data Anda tidak dapat diakses secara permanen – karena memang didesain seperti itu.
+		{:else}
+			The tradeoff of Zero-Knowledge is that <strong>password recovery is impossible</strong>. If you lose your Master Password, your data is permanently inaccessible – by design.
+		{/if}
+	</span>
 </div>
 
 <div class="nav-footer">
-	<a href="/" class="nav-btn">← Introduction</a>
-	<a href="/concepts/key-derivation" class="nav-btn">Key Derivation →</a>
+	<a href="/" class="nav-btn">← {docsState.lang === 'ID' ? 'Pengenalan' : 'Introduction'}</a>
+	<a href="/concepts/key-derivation" class="nav-btn">{docsState.lang === 'ID' ? 'Turunan Kunci' : 'Key Derivation'} →</a>
 </div>
 
 <style>
