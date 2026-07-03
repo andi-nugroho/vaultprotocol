@@ -1,5 +1,6 @@
 <script lang="ts">
 	import logo from '$lib/assets/logo.svg';
+	import { vaultState } from '$lib/state.svelte';
 </script>
 
 <footer
@@ -26,8 +27,13 @@
 					<img src={logo} alt="VaultProtocol" class="h-6" />
 				</a>
 				<p class="text-sm leading-relaxed max-w-sm text-[var(--color-brand-muted)]">
-					Platform manajemen catatan rahasia dengan arsitektur Zero-Knowledge terenkripsi
-					ujung-ke-ujung (E2EE). Privasi Anda adalah prioritas absolut.
+					{#if vaultState.lang === 'ID'}
+						Platform brankas non-custodial berarsitektur Zero-Knowledge untuk mengamankan Kata
+						Sandi, Kunci Privat Kriptografi, Seed Phrase Web3, dan File Sensitif secara E2EE.
+					{:else}
+						A zero-knowledge, non-custodial vault platform engineered to secure your Passwords,
+						Cryptographic Private Keys, Web3 Seed Phrases, and Sensitive Files with E2EE.
+					{/if}
 				</p>
 				<!-- Social Icons -->
 				<div class="flex items-center gap-4 text-[var(--color-brand-muted)] pt-4">

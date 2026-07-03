@@ -260,6 +260,24 @@ PUBLIC_DOCS_URL="https://docs.vaultprotocol.web.id"
 
 ---
 
+## 8. Selaras Materi Akademis (Academic Mapping)
+
+### A. Klasifikasi Algoritma Kriptografi
+- **Jenis Kriptografi:** Aplikasi ini menggunakan **Kriptografi Konvensional / Simetris (Symmetric-key Encryption)**, di mana satu kunci yang sama digunakan untuk proses enkripsi dan dekripsi secara lokal di sisi client.
+- **Algoritma Utama:** Implementasi menggunakan algoritma **Rijndael (AES-256)**. Pilihan ini merujuk langsung pada materi komponen kriptografi modern tipe simetris (kunci privat) yang berbasis class penyedia kriptografi modern.
+
+### B. Pemenuhan CIA Triad & Aspek Keamanan
+Aplikasi VaultProtocol dirancang untuk memenuhi pilar pengamanan sistem komputer sebagai berikut:
+1. **Confidentiality / Privacy (Kerahasiaan):** Melindungi data sensitif (catatan/password) dari penyadapan (database breach) melalui enkripsi client-side (Zero-Knowledge). Server murni hanya menyimpan opaque ciphertext blobs.
+2. **Integrity (Integritas Data):** Menggunakan mode enkripsi terotentikasi (AES-GCM/CBC dengan validation tag) untuk menjamin informasi tidak dapat dimodifikasi secara ilegal saat transit (mencegah spoofing atau tampering). Jika ciphertext diubah 1 bit saja, proses dekripsi otomatis gagal.
+3. **Authentication & Access Control:** Menerapkan otentikasi berbasis "What you know" (Master Key) yang diolah via fungsi derivasi PBKDF2 di memori RAM sementara. Skema ini secara otomatis membangun Role-Based Access Control yang ketat di mana hanya pemegang Master Key asli yang memiliki otorisasi untuk membaca plaintext data.
+
+### C. Proteksi Terhadap Kriptanalisis Klasik
+- Berbeda dengan algoritma kriptografi klasik (seperti Caesar Cipher atau Vigenere Cipher) yang rentan terhadap **Ciphertext-only attack** melalui metode **Analisis Frekuensi** akibat pola kemunculan huruf yang tetap (karakteristik statistik tidak tersembunyi).
+- VaultProtocol kebal 100% terhadap Analisis Frekuensi dan Metode Terkaan karena algoritma Rijndael/AES-256 menghasilkan output ciphertext yang memiliki distribusi frekuensi acak sempurna (flat distribution).
+
+---
+
 ## Appendix: Prioritas MVP vs Future
 
 | Fitur                                       | MVP (v1.0) | Future (v2.0+) |

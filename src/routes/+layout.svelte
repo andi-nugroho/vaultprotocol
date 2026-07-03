@@ -9,10 +9,8 @@
 	let { children } = $props();
 
 	let isStandalonePage = $derived(
-		($page.url.pathname as string) === '/login' ||
-			($page.url.pathname as string) === '/register' ||
-			($page.url.pathname as string).startsWith('/dashboard') ||
-			($page.url.pathname as string).startsWith('/api') ||
+		($page.url.pathname as string).startsWith('/api') ||
+			($page.url.pathname as string).startsWith('/app/dashboard') ||
 			($page.url.pathname as string) === '/help-center' ||
 			($page.url.pathname as string) === '/status' ||
 			($page.url.pathname as string) === '/contact' ||

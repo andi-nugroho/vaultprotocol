@@ -6,13 +6,6 @@
 
 	let isMenuOpen = $state(false);
 
-	function handleLogout() {
-		// Because it's Zero-Knowledge, logout is just redirecting
-		// and letting the browser wipe the RAM key + clearing session cookie
-		document.cookie = 'vault_session=; Max-Age=0; path=/';
-		goto('/login');
-	}
-
 	function closeMenu() {
 		isMenuOpen = false;
 	}
@@ -163,30 +156,61 @@
 		<div class="hidden md:flex items-center gap-4 relative z-[60]">
 			{@render langSwitcher()}
 
-			{#if $page.url.pathname === '/dashboard'}
-				<span
-					class="inline-block text-xs font-medium text-[var(--color-brand-primary)] bg-[var(--color-brand-surface-card)] px-3 py-1 rounded-full"
-				>
-					{vaultState.lang === 'ID' ? 'Kunci Master Aktif di RAM' : 'Master Key Active in RAM'}
-				</span>
-				<button
-					onclick={handleLogout}
-					class="text-sm font-medium text-[var(--color-brand-ink)] hover:text-red-500 transition-colors"
-					>{vaultState.lang === 'ID' ? 'Kunci & Keluar' : 'Lock & Exit'}</button
-				>
-			{:else if $page.url.pathname !== '/login' && $page.url.pathname !== '/register'}
+			{#if vaultState.isUnlocked}
 				<a
-					href="/login"
-					class="text-sm font-medium text-[var(--color-brand-ink)] hover:text-[var(--color-brand-primary)] transition-colors"
-					>{vaultState.lang === 'ID' ? 'Masuk' : 'Sign in'}</a
+					href="/app/dashboard"
+					class="text-sm font-bold text-[#cc785c] hover:text-[#b8664c] transition-colors flex items-center gap-1 mr-2"
 				>
-				<a
-					href="/register"
-					class="flex h-10 items-center justify-center rounded-full bg-[var(--color-brand-primary)] px-5 text-sm font-medium text-[var(--color-brand-on-primary)] transition-colors hover:bg-[var(--color-brand-primary-active)]"
-				>
-					{vaultState.lang === 'ID' ? 'Coba VaultProtocol' : 'Try VaultProtocol'}
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="16"
+						height="16"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						><path
+							d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+						></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line
+							x1="12"
+							y1="22.08"
+							x2="12"
+							y2="12"
+						></line></svg
+					>
+					{vaultState.lang === 'ID' ? 'Brankas Saya' : 'My Vault'}
 				</a>
+
+				<button
+					onclick={() => vaultState.lock()}
+					class="text-sm font-bold text-red-500 hover:text-red-600 transition-colors mr-2"
+				>
+					{vaultState.lang === 'ID' ? 'Kunci Brankas' : 'Lock Vault'}
+				</button>
 			{/if}
+
+			<a
+				href="/app"
+				class="flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#cc785c] hover:bg-[#b8664c] px-5 text-sm font-medium text-white transition-all shadow-[0_4px_14px_0_rgba(204,120,92,0.35)] hover:shadow-[0_6px_20px_rgba(204,120,92,0.25)] hover:-translate-y-0.5"
+			>
+				{vaultState.lang === 'ID' ? 'Coba App Vault' : 'Try App Vault'}
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					width="14"
+					height="14"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path
+						d="M7 11V7a5 5 0 0 1 10 0v4"
+					/></svg
+				>
+			</a>
 		</div>
 
 		<!-- Mobile Hamburger Button -->
@@ -300,6 +324,7 @@
 					><path d="M7 17L17 7" /><path d="M7 7h10v10" /></svg
 				></a
 			>
+
 		{/if}
 
 		<div class="h-px w-24 bg-[var(--color-brand-hairline)] my-2"></div>
@@ -309,33 +334,45 @@
 			{@render langSwitcher()}
 		</div>
 
-		{#if $page.url.pathname === '/dashboard'}
-			<span
-				class="text-sm font-medium text-[var(--color-brand-primary)] bg-[var(--color-brand-surface-card)] px-4 py-2 rounded-full mb-2"
+		<a
+			href="/app"
+			class="flex h-14 px-8 items-center justify-center gap-2 rounded-full bg-[#cc785c] hover:bg-[#b8664c] text-xl font-medium text-white transition-all shadow-[0_4px_14px_0_rgba(204,120,92,0.4)]"
+			onclick={closeMenu}
+		>
+			{vaultState.lang === 'ID' ? 'Coba App Vault' : 'Try App Vault'}
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				width="20"
+				height="20"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path
+					d="M7 11V7a5 5 0 0 1 10 0v4"
+				/></svg
 			>
-				{vaultState.lang === 'ID' ? 'Kunci Aktif di RAM' : 'Key Active in RAM'}
-			</span>
-			<button
-				onclick={() => {
-					closeMenu();
-					handleLogout();
-				}}
-				class="text-2xl font-medium text-red-500 transition-colors"
-				>{vaultState.lang === 'ID' ? 'Kunci & Keluar' : 'Lock & Exit'}</button
-			>
-		{:else if $page.url.pathname !== '/login' && $page.url.pathname !== '/register'}
+		</a>
+		{#if vaultState.isUnlocked}
 			<a
-				href="/login"
-				class="text-[var(--color-brand-ink)] hover:text-[var(--color-brand-primary)] transition-colors"
-				onclick={closeMenu}>{vaultState.lang === 'ID' ? 'Masuk' : 'Sign in'}</a
-			>
-			<a
-				href="/register"
-				class="flex h-12 px-8 items-center justify-center rounded-full bg-[var(--color-brand-primary)] text-xl font-medium text-[var(--color-brand-on-primary)] transition-colors hover:bg-[var(--color-brand-primary-active)]"
+				href="/app/dashboard"
+				class="flex h-12 mt-3 px-8 items-center justify-center rounded-full bg-white hover:bg-gray-50 text-[#cc785c] border border-[#cc785c]/30 text-lg font-bold transition-all w-full shadow-sm"
 				onclick={closeMenu}
 			>
-				{vaultState.lang === 'ID' ? 'Coba VaultProtocol' : 'Try VaultProtocol'}
+				{vaultState.lang === 'ID' ? 'Brankas Saya 📂' : 'My Vault 📂'}
 			</a>
+
+			<button
+				onclick={() => {
+					vaultState.lock();
+					closeMenu();
+				}}
+				class="text-xl font-bold text-red-500 hover:text-red-600 transition-colors mt-3 text-center w-full"
+			>
+				{vaultState.lang === 'ID' ? 'Kunci Brankas' : 'Lock Vault'}
+			</button>
 		{/if}
 	</nav>
 </div>
