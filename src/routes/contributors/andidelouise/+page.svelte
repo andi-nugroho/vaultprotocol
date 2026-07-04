@@ -6,7 +6,7 @@
 		{
 			EN: {
 				title: 'Backend & Smart Contract Developer',
-				desc: "Note: The “sol” in my handle stands for Solanki, not Solana—and sadly I can’t airdrop free SOL. Also, I do not own thruv.sol, but if you find him, send him my regards!",
+				desc: 'Note: The “sol” in my handle stands for Solanki, not Solana—and sadly I can’t airdrop free SOL. Also, I do not own thruv.sol, but if you find him, send him my regards!',
 				github: 'View GitHub Profile',
 				back: 'Back to Contributors List'
 			},
