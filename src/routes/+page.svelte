@@ -702,11 +702,11 @@
 					>Contributors</span
 				>
 			</h2>
-			<p class="gsap-reveal-delay text-[var(--color-brand-muted)] mt-4 max-w-2xl mx-auto">
+<!-- <p class="gsap-reveal-delay text-[var(--color-brand-muted)] mt-4 max-w-2xl mx-auto">
 				{vaultState.lang === 'ID'
 					? 'Tim insinyur dan peneliti keamanan yang mewujudkan infrastruktur ini.'
 					: 'The team of engineers and security researchers who brought this infrastructure to life.'}
-			</p>
+			</p> -->
 		</div>
 
 		<div class="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">

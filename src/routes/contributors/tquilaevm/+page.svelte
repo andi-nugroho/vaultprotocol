@@ -6,15 +6,15 @@
 		{
 			EN: {
 				title: 'Frontend Engineer',
-				desc: 'Lead interface designer who formulates the premium visual identity and conceptualizes the reactive Split-Screen layout, ensuring VaultProtocol is not only secure, but elegant to use.',
+				desc: 'IYKYK',
 				github: 'View GitHub Profile',
 				back: 'Back to Contributors List'
 			},
 			ID: {
 				title: 'Frontend Engineer',
-				desc: 'Perancang antarmuka utama yang merumuskan identitas visual premium dan mengonsep tata letak reaktif Split-Screen, demi memastikan VaultProtocol tidak hanya aman, tetapi juga elegan untuk digunakan.',
-				github: 'Lihat Profil GitHub',
-				back: 'Kembali ke Daftar Kontributor'
+				desc: 'IYKYK',
+				github: 'View GitHub Profile',
+				back: 'Back to Contributors List'
 			}
 		}[vaultState.lang]
 	);
@@ -46,8 +46,8 @@
 				<img src={tquilaImg} alt="Tquila EVM" class="w-full h-full object-cover" />
 			</div>
 
-			<h1 class="font-display text-3xl md:text-5xl font-medium text-white mb-2">tquila</h1>
-			<p class="text-xl font-medium text-[var(--color-brand-primary)] mb-6">@tquilaevm</p>
+			<h1 class="font-display text-3xl md:text-5xl font-medium text-white mb-2">tquilaevm</h1>
+			<!-- p class="text-xl font-medium text-[var(--color-brand-primary)] mb-6">@tquilaevm</p -->
 
 			<div
 				class="inline-block bg-[var(--color-brand-surface-dark)] px-4 py-2 rounded-lg border border-[var(--color-brand-hairline)] mb-8"

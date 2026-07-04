@@ -1,84 +1,81 @@
-# 🛡️ VaultProtocol
+<div align="center">
+  <img src="src/lib/assets/favicon.svg" alt="VAULTPROTOCOL Logo" width="80" height="80" />
 
-**VaultProtocol** is a premium, zero-knowledge, non-custodial password vault and secure digital notes platform. It is engineered with military-grade cryptography running 100% locally in the browser, ensuring that your data remains completely private and tamper-proof.
+# VAULTPROTOCOL
 
----
+Zero-Knowledge, non-custodial password vault and secure digital notes platform built for privacy and visual excellence.
+<br />
+A complete ecosystem engineered with military-grade cryptography running 100% locally in the browser with a premium dark aesthetic.
 
-## ✨ Key Features
+[![BUILD](https://img.shields.io/github/actions/workflow/status/andi-nugroho/vaultprotocol/ci.yml?branch=main&label=BUILD&style=for-the-badge&logo=github&color=FF6626)](https://github.com/andi-nugroho/vaultprotocol/actions)
+[![STARS](https://img.shields.io/github/stars/andi-nugroho/vaultprotocol?style=for-the-badge&logo=github&color=F6BD1D)](https://github.com/andi-nugroho/vaultprotocol/stargazers)
 
-### 🔒 Zero-Knowledge Architecture
+</div>
 
-VaultProtocol operates on a strict zero-knowledge principle. Your Master Password NEVER leaves your device. It is used exclusively inside your browser's RAM to encrypt and decrypt your data.
+![VAULTPROTOCOL Interface](/static/og-image.png)
 
-### 🛡️ Military-Grade Cryptography
+- **Live System**: [vaultprotocol.web.id](https://vaultprotocol.web.id)
+- **Documentation**: [docs/INTRODUCTION.md](docs/INTRODUCTION.md)
 
-- **AES-GCM (Galois/Counter Mode):** Ensures both the **Confidentiality** (encryption) and **Integrity** (anti-tampering) of your data. Any modification to the ciphertext by a malicious third party will instantly fail the decryption process via MAC (Message Authentication Code) validation.
-- **PBKDF2 (100,000 Iterations):** Protects your Master Password against brute-force and dictionary attacks through intensive key stretching.
+## Why VAULTPROTOCOL
 
-### 🗄️ Local Storage Isolation
+- **Premium Dark UI**: Warm-canvas editorial interface designed for Web3 and enterprise security professionals.
+- **Zero-Knowledge Architecture**: Your Master Password NEVER leaves your device. Used exclusively inside your browser's RAM.
+- **Military-Grade Cryptography**: AES-GCM (Galois/Counter Mode) and PBKDF2 (100,000 Iterations) for uncompromising security.
+- **Fast & Responsive**: Built on SvelteKit and Svelte 5 Runes for industry-leading performance and smooth transitions.
+- **Hardware-Accelerated Animations**: Integrated premium GSAP scroll animations optimized for both mobile and desktop.
 
-Instead of relying on traditional usernames, VaultProtocol partitions your data based on a **SHA-256 Hash** of your Master Password. This creates isolated "vault namespaces" within the same browser. Logging in with a different password automatically opens a completely separate, isolated vault, making it impossible for attackers to even know if another vault exists.
+## Tech Stack
 
-### 🎨 Premium UI/UX & Animations
+- **Framework**: SvelteKit + Svelte 5 Runes + TypeScript
+- **Styling**: Tailwind CSS v4 + Vanilla CSS
+- **Cryptography**: Web Crypto API (SubtleCrypto) / AES-GCM / PBKDF2
+- **Icons**: Lucide
 
-- **Warm-Canvas Editorial Interface:** A dark navy aesthetic designed for Web3 and enterprise security professionals.
-- **GSAP Scroll Pinning:** Smooth, hardware-accelerated scroll animations optimized for both mobile and desktop.
-- **Dynamic Glow Effects:** Ambient cursor tracking effects on the Lock Screen and Global Footer to deliver a highly interactive experience.
-- **Premium SVG Icons:** High-fidelity Lucide iconography replaces standard emojis for a polished look.
-
----
-
-## 🚀 Getting Started
+## Local Development
 
 ### Prerequisites
 
-Make sure you have [Node.js](https://nodejs.org/) (v18+) and [pnpm](https://pnpm.io/) installed.
+- Node.js 18+
+- pnpm 8+
 
-### Installation
+### Install
 
-1. **Clone the repository:**
+```bash
+pnpm install
+```
 
-   ```bash
-   git clone https://github.com/andi-nugroho/vaultprotocol.git
-   cd vaultprotocol.web.id
-   ```
+### Start development server
 
-2. **Install dependencies:**
+```bash
+pnpm dev
+```
 
-   ```bash
-   pnpm install
-   ```
+Open [http://localhost:5173](http://localhost:5173).
 
-3. **Start the development server:**
-   ```bash
-   pnpm run dev
-   ```
-   Navigate to `http://localhost:5173` to view the application.
+## Scripts
 
----
+- `pnpm dev`: Start development server
+- `pnpm build`: Run production build
+- `pnpm preview`: Start production preview server
+- `pnpm lint`: Run ESLint and Prettier checks
+- `pnpm format`: Format files using Prettier
 
-## 🏗️ Tech Stack
+## Architecture Overview
 
-- **Framework:** SvelteKit (Svelte 5 Runes `$state`, `$effect`)
-- **Styling:** Tailwind CSS + Vanilla CSS (Custom Design System)
-- **Animations:** GSAP (ScrollTrigger)
-- **Cryptography:** Web Crypto API (SubtleCrypto) / AES-GCM / PBKDF2
-- **Deployment:** Vercel (Edge Network Optimized)
+- `src/routes`: SvelteKit file-based routing and page components.
+- `src/lib/components`: Reusable UI components including layout elements.
+- `src/lib/server`: Server-side logic and API routes.
+- `src/lib/utils`: Cryptography and utility functions.
 
----
+## Deployment
 
-## 🛡️ Security Testing & Penetration
+Optimized for deployment on Vercel (Edge Network Optimized) or any Node.js environment supporting SvelteKit. Includes pre-configured CI pipeline for automated testing.
 
-For QA Engineers and Penetration Testers, a dedicated guide has been created to demonstrate the resilience of VaultProtocol against common attack vectors.
+## Contributing
 
-Please refer to the `Security_Test_Cases.md` (or the Artifacts generated during development) for detailed walkthroughs on:
+We welcome contributions to the VAULTPROTOCOL core system. Please read our [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
-1. **Brute Force & Dictionary Attack Protection Test** (PBKDF2 Iteration Demo)
-2. **Data Tampering & Integrity Test** (AES-GCM Authentication Tag Demo)
-3. **Local Storage Isolation Breach Test** (SHA-256 Namespace Separation Demo)
+## License
 
----
-
-## 📜 License
-
-This project is licensed under the MIT License.
+MIT © 2026 Andi Nugroho.

@@ -6,15 +6,15 @@
 		{
 			EN: {
 				title: 'Backend & Smart Contract Developer',
-				desc: "Lead developer behind VaultProtocol's Zero-Knowledge cryptographic architecture. Fully responsible for ensuring your data is absolutely encrypted in the browser, and designing smart contracts and defense systems based on Ephemeral RAM.",
+				desc: "Note: The “sol” in my handle stands for Solanki, not Solana—and sadly I can’t airdrop free SOL. Also, I do not own thruv.sol, but if you find him, send him my regards!",
 				github: 'View GitHub Profile',
 				back: 'Back to Contributors List'
 			},
 			ID: {
 				title: 'Backend & Smart Contract Developer',
-				desc: 'Pengembang utama di balik arsitektur kriptografi Zero-Knowledge VaultProtocol. Bertanggung jawab penuh untuk memastikan seluruh data Anda terenkripsi mutlak di peramban, serta merancang smart contract dan sistem pertahanan berbasis Ephemeral RAM.',
-				github: 'Lihat Profil GitHub',
-				back: 'Kembali ke Daftar Kontributor'
+				desc: 'Note: The “sol” in my handle stands for Solanki, not Solana—and sadly I can’t airdrop free SOL. Also, I do not own thruv.sol, but if you find him, send him my regards!',
+				github: 'View GitHub Profile',
+				back: 'Back to Contributors List'
 			}
 		}[vaultState.lang]
 	);
@@ -46,7 +46,7 @@
 			</div>
 
 			<h1 class="font-display text-3xl md:text-5xl font-medium text-white mb-2">andidelouise</h1>
-			<p class="text-xl font-medium text-[var(--color-brand-primary)] mb-6">@andidelouise</p>
+			<!-- p class="text-xl font-medium text-[var(--color-brand-primary)] mb-6">@andidelouise</p -->
 
 			<div
 				class="inline-block bg-[var(--color-brand-surface-dark)] px-4 py-2 rounded-lg border border-[var(--color-brand-hairline)] mb-8"
